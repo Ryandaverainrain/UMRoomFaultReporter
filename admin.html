@@ -1,82 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMRoomFaultReporter | Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css?v=20260909e">
-    <link rel="stylesheet" href="css/admin.css?v=20260909e">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UM Digos College — Classroom Fault Reporter | Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css?v=20260909e">
+  <link rel="stylesheet" href="css/admin.css?v=20260909e">
 </head>
 <body>
 
-    <header>
-        <div class="logo-container">
-            <a href="https://digos.umindanao.edu.ph/" target="_blank">
-                <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-            </a>
-            <div class="system-title">
-                <h1>UMRoomFaultReporter</h1>
-                <p>UM Digos College — Maintenance Management System</p>
-            </div>
+  <header>
+    <div class="logo-container">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank">
+        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
+      </a>
+      <div class="system-title">
+        <h1>UM Digos College — Classroom Fault Reporter</h1>
+        <p>Maintenance Management System</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="home-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
+      </a>
+      <button class="menu-btn" id="menuToggle">☰</button>
+    </div>
+    <div class="dropdown-menu" id="dropdownMenu">
+      <a href="index.html" target="_blank">View Public Site</a>
+      <a href="#" id="logoutBtnMenu" style="color:#B00020; font-weight:600;">Logout</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div id="adminCheckingMessage" style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
+      <span class="btn-spinner" style="border-top-color: var(--um-maroon); border-color: rgba(122,12,30,0.25); border-top-color: var(--um-maroon);"></span>
+      Checking admin access...
+    </div>
+
+    <div id="adminContent" style="display:none;">
+      <div class="admin-header-row">
+        <h2>Admin Dashboard</h2>
+        <button id="logoutBtn" class="logout-btn">Log Out</button>
+      </div>
+
+      <!-- SETTINGS: report cooldown duration -->
+      <div class="admin-settings-card">
+        <h3>Report Cooldown</h3>
+        <p class="admin-settings-note">How long a device must wait between report submissions.</p>
+        <div class="cooldown-select-row" id="cooldownSelectRow">
+          <button type="button" class="cooldown-option-btn" data-minutes="1">1 min</button>
+          <button type="button" class="cooldown-option-btn" data-minutes="5">5 min</button>
+          <button type="button" class="cooldown-option-btn" data-minutes="10">10 min</button>
         </div>
-        <div class="header-actions">
-            <a href="index.html" class="home-btn" aria-label="Home">
-                <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-            </a>
-            <button class="menu-btn" id="menuToggle">☰</button>
+      </div>
+
+      <!-- STUDENT ROSTER -->
+      <div class="admin-roster-card">
+        <div class="roster-header-row">
+          <div>
+            <h3>Student Roster</h3>
+            <p class="admin-settings-note">Everyone in the database, activated or not. Passwords and emails aren't shown here.</p>
+          </div>
+          <button type="button" id="rosterToggleBtn" class="roster-toggle-btn">Show Roster</button>
         </div>
-        <div class="dropdown-menu" id="dropdownMenu">
-            <a href="index.html" target="_blank">View Public Site</a>
-            <a href="#" id="logoutBtnMenu" style="color:#B00020; font-weight:600;">Logout</a>
+        <div id="rosterGrid" class="roster-grid" style="display:none;">
+          <p class="admin-empty-note">Loading roster...</p>
         </div>
-    </header>
+      </div>
 
-    <main class="admin-container">
-        <div id="adminCheckingMessage" style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
-            <span class="btn-spinner" style="border-top-color: var(--um-maroon); border-color: rgba(122,12,30,0.25); border-top-color: var(--um-maroon);"></span>
-            Checking admin access...
-        </div>
+      <div id="adminSections">
+        <p style="text-align:center; color: var(--text-muted); font-style: italic;">Loading reports from database...</p>
+      </div>
+    </div>
+  </main>
 
-        <div id="adminContent" style="display:none;">
-            <div class="admin-header-row">
-                <h2>Admin Dashboard</h2>
-                <button id="logoutBtn" class="logout-btn">Log Out</button>
-            </div>
-
-            <!-- SETTINGS: report cooldown duration -->
-            <div class="admin-settings-card">
-                <h3>Report Cooldown</h3>
-                <p class="admin-settings-note">How long a device must wait between report submissions.</p>
-                <div class="cooldown-select-row" id="cooldownSelectRow">
-                    <button type="button" class="cooldown-option-btn" data-minutes="1">1 min</button>
-                    <button type="button" class="cooldown-option-btn" data-minutes="5">5 min</button>
-                    <button type="button" class="cooldown-option-btn" data-minutes="10">10 min</button>
-                </div>
-            </div>
-
-            <!-- STUDENT ROSTER -->
-            <div class="admin-roster-card">
-                <div class="roster-header-row">
-                    <div>
-                        <h3>Student Roster</h3>
-                        <p class="admin-settings-note">Everyone in the database, activated or not. Passwords and emails aren't shown here.</p>
-                    </div>
-                    <button type="button" id="rosterToggleBtn" class="roster-toggle-btn">Show Roster</button>
-                </div>
-                <div id="rosterGrid" class="roster-grid" style="display:none;">
-                    <p class="admin-empty-note">Loading roster...</p>
-                </div>
-            </div>
-
-            <div id="adminSections">
-                <p style="text-align:center; color: var(--text-muted); font-style: italic;">Loading reports from database...</p>
-            </div>
-        </div>
-    </main>
-
-    <!-- SUPABASE & SCRIPTS -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/main.js?v=20260909e"></script>
-    <script src="js/admin.js?v=20260909e"></script>
+  <!-- SUPABASE & SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/main.js?v=20260909e"></script>
+  <script src="js/admin.js?v=20260909e"></script>
 </body>
 </html>
