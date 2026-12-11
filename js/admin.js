@@ -144,9 +144,9 @@ async function loadRoster() {
             const card = document.createElement("div");
             card.className = `roster-card ${activated ? "activated" : "pending"}`;
             card.innerHTML = `
-                <div class="roster-card-name">${s.first_name} ${s.last_name}</div>
-                <div class="roster-card-detail">ID: ${s.student_id}</div>
-                <div class="roster-card-detail">${s.year_program}</div>
+                <div class="roster-card-name">${UMRFR.escapeHtml(s.first_name)} ${UMRFR.escapeHtml(s.last_name)}</div>
+                <div class="roster-card-detail">ID: ${UMRFR.escapeHtml(s.student_id)}</div>
+                <div class="roster-card-detail">${UMRFR.escapeHtml(s.year_program)}</div>
                 <span class="roster-status-badge ${activated ? "activated" : "pending"}">${activated ? "Activated" : "Not Activated"}</span>
             `;
             grid.appendChild(card);
@@ -168,26 +168,26 @@ function buildAdminCard(ticket) {
     }).join("");
 
     const imageLink = ticket.image_url
-        ? `<a href="${ticket.image_url}" target="_blank" class="admin-image-link">View Photo Proof →</a>`
+        ? `<a href="${UMRFR.escapeHtml(ticket.image_url)}" target="_blank" class="admin-image-link">View Photo Proof →</a>`
         : "";
 
     card.innerHTML = `
         <div class="admin-ticket-top">
             <div>
-                <div class="admin-ticket-title">${ticket.classroom_name} — ${ticket.equipment_name}</div>
-                <div class="admin-ticket-code">${ticket.report_code}</div>
+                <div class="admin-ticket-title">${UMRFR.escapeHtml(ticket.classroom_name)} — ${UMRFR.escapeHtml(ticket.equipment_name)}</div>
+                <div class="admin-ticket-code">${UMRFR.escapeHtml(ticket.report_code)}</div>
             </div>
         </div>
-        <p class="admin-ticket-details"><strong>Reported by:</strong> ${ticket.reporter_name} (${ticket.reporter_type})</p>
-        <p class="admin-ticket-details"><strong>Spot in room:</strong> ${ticket.location_in_room || "—"}</p>
+        <p class="admin-ticket-details"><strong>Reported by:</strong> ${UMRFR.escapeHtml(ticket.reporter_name)} (${UMRFR.escapeHtml(ticket.reporter_type)})</p>
+        <p class="admin-ticket-details"><strong>Spot in room:</strong> ${UMRFR.escapeHtml(ticket.location_in_room || "—")}</p>
         ${ticket.reference_point ? `<p class="admin-ticket-details ticket-ref-point">📸 Photo shot at: ${ticket.reference_point === "Whiteboard" ? "Near Whiteboard" : "Near Entrance/Exit"}</p>` : ""}
-        <div class="admin-ticket-desc">"${ticket.issue_description}"</div>
+        <div class="admin-ticket-desc">"${UMRFR.escapeHtml(ticket.issue_description)}"</div>
         ${imageLink}
         <div class="status-toggle-row">
             ${statusButtons}
         </div>
         <div class="card-actions-row">
-            <button class="delete-btn" onclick="deleteTicket('${ticket.id}', '${ticket.report_code}', this)">Delete Report</button>
+            <button class="delete-btn" onclick="deleteTicket('${ticket.id}', '${UMRFR.escapeHtml(ticket.report_code)}', this)">Delete Report</button>
         </div>
     `;
     return card;

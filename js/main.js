@@ -17,6 +17,18 @@ window.UMRFR = {
         }
     },
 
+    // --- HTML escaping for user-submitted content (XSS prevention) ---
+    // Call UMRFR.escapeHtml(str) before inserting user data into innerHTML
+    escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    },
+
     // --- 60-second resend cooldown on "Send Code" buttons ---
     // storageKey should be unique per email/action so cooldowns don't
     // cross-contaminate (e.g. "otp_cooldown_" + email).

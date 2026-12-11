@@ -60,21 +60,21 @@ async function loadMyReports() {
             const card = document.createElement("div");
             card.className = "ticket-card";
             card.innerHTML = `
-                <img src="${ticket.image_url}" alt="Fault Image" class="ticket-image" onerror="this.src='https://via.placeholder.com/300x180?text=No+Image'">
+                <img src="${UMRFR.escapeHtml(ticket.image_url)}" alt="Fault Image" class="ticket-image" onerror="this.src='https://via.placeholder.com/300x180?text=No+Image'">
                 <div class="ticket-content">
                     <div class="ticket-header-row">
-                        <span class="report-code">${ticket.report_code}</span>
-                        <span class="badge ${badgeClass}">${ticket.status}</span>
+                        <span class="report-code">${UMRFR.escapeHtml(ticket.report_code)}</span>
+                        <span class="badge ${badgeClass}">${UMRFR.escapeHtml(ticket.status)}</span>
                     </div>
                     <div class="ticket-details">
-                <p><strong>Room:</strong> ${ticket.classroom_name}${ticket.location_in_room ? " — " + ticket.location_in_room : ""}</p>
-                        <p><strong>Equipment:</strong> ${ticket.equipment_name}</p>
+                <p><strong>Room:</strong> ${UMRFR.escapeHtml(ticket.classroom_name)}${ticket.location_in_room ? " — " + UMRFR.escapeHtml(ticket.location_in_room) : ""}</p>
+                        <p><strong>Equipment:</strong> ${UMRFR.escapeHtml(ticket.equipment_name)}</p>
                         ${ticket.reference_point ? `<p class="ticket-ref-point">📸 Photo shot at: ${ticket.reference_point === "Whiteboard" ? "Near Whiteboard" : "Near Entrance/Exit"}</p>` : ""}
                     </div>
-                    <div class="ticket-description">"${ticket.issue_description}"</div>
+                    <div class="ticket-description">"${UMRFR.escapeHtml(ticket.issue_description)}"</div>
                     <div class="ticket-date">Submitted: ${submittedDate}</div>
                     ${editedNote}
-                    <button type="button" class="ticket-edit-btn" data-id="${ticket.id}">Edit</button>
+                    <button type="button" class="ticket-edit-btn" data-id="${UMRFR.escapeHtml(ticket.id)}">Edit</button>
                 </div>
             `;
             card.querySelector(".ticket-edit-btn").addEventListener("click", () => openEditModal(ticket));

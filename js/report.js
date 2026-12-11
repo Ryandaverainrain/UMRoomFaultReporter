@@ -370,6 +370,21 @@ async function submitFinalReport() {
             status: "Reported"
         };
 
+        // Call server-side cooldown check RPC before inserting
+        const { data: cooldownOk, error: rpcError } = await supabaseClient.rpc(
+            'check_report_cooldown',
+            {
+                p_student_id: currentSession.user.id,
+                p_cooldown_minutes: COOLDOWN_MS / 60000
+            }
+        );
+
+        if (rpcError) throw rpcError;
+
+        if (!cooldownOk) {
+            throw new Error("COOLDOWN_ACTIVE");
+        }
+
         const { error: insertError } = await supabaseClient
             .from("fault_tickets")
             .insert([newTicket]);
@@ -389,7 +404,25 @@ async function submitFinalReport() {
 
     } catch (error) {
         console.error("Error submitting report:", error);
-        alert("There was an error submitting your report. Please try again.");
+        
+        // Handle cooldown error from server-side
+        if (error.message === "COOLDOWN_ACTIVE" || error.message?.includes("cooldown")) {
+            alert("Please wait before submitting another report. You can submit again after the cooldown period.");
+            // Refresh cooldown from server
+            try {
+                const { data: settingRow } = await supabaseClient
+                    .from("app_settings")
+                    .select("value")
+                    .eq("key", "report_cooldown_minutes")
+                    .maybeSingle();
+                if (settingRow) COOLDOWN_MS = parseInt(settingRow.value, 10) * 60 * 1000;
+            } catch (e) {
+                console.error("Could not refresh cooldown setting:", e);
+            }
+            startCooldown();
+        } else {
+            alert("There was an error submitting your report. Please try again.");
+        }
     } finally {
         UMRFR.setButtonLoading(submitBtn, false);
     }
