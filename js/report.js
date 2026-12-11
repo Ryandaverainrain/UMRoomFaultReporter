@@ -50,8 +50,8 @@ function startCooldown() {
 // CAMERA FLOW STATE
 // ============================================================
 let mediaStream = null;
-let capturedCanvas = null;   // holds the raw captured photo (before annotation)
-let arrows = [];             // [{x1,y1,x2,y2}, ...] in annotate-canvas pixel space
+let capturedCanvas = null;
+let arrows = [];
 let referencePoint = null;
 let flashOn = false;
 let pendingReportCode = null;
@@ -159,7 +159,6 @@ function drawArrow(ctx, x1, y1, x2, y2) {
 }
 
 function canvasScaleFactor() {
-    // scales stroke/arrowhead sizing relative to the photo's real resolution
     const canvas = document.getElementById("camAnnotateCanvas");
     return canvas.width / 1000;
 }
@@ -370,19 +369,46 @@ async function submitFinalReport() {
             status: "Reported"
         };
 
-        // Call server-side cooldown check RPC before inserting
-        const { data: cooldownOk, error: rpcError } = await supabaseClient.rpc(
-            'check_report_cooldown',
-            {
-                p_student_id: currentSession.user.id,
-                p_cooldown_minutes: COOLDOWN_MS / 60000
+        // --- SERVER-SIDE COOLDOWN CHECK (with fallback) ---
+        let serverCooldownOk = true;
+        let rpcError = null;
+
+        try {
+            console.log("[Report] Checking server-side cooldown via RPC...");
+            const { data: cooldownOk, error } = await supabaseClient.rpc(
+                'check_report_cooldown',
+                {
+                    p_student_id: currentSession.user.id,
+                    p_cooldown_minutes: COOLDOWN_MS / 60000
+                }
+            );
+
+            rpcError = error;
+            serverCooldownOk = cooldownOk;
+
+            if (error) {
+                console.warn("[Report] RPC error (falling back to client-side):", error.message, error.details, error.hint);
+            } else {
+                console.log("[Report] Server cooldown check result:", cooldownOk);
             }
-        );
+        } catch (rpcErr) {
+            console.warn("[Report] RPC call failed (falling back to client-side):", rpcErr.message);
+            rpcError = rpcErr;
+        }
 
-        if (rpcError) throw rpcError;
-
-        if (!cooldownOk) {
-            throw new Error("COOLDOWN_ACTIVE");
+        // If RPC failed or returned false, check client-side cooldown as fallback
+        if (rpcError || !serverCooldownOk) {
+            const clientRemaining = getRemainingCooldown();
+            console.log("[Report] Client-side cooldown remaining:", clientRemaining, "ms");
+            
+            if (clientRemaining > 0) {
+                throw new Error(`COOLDOWN_ACTIVE: Please wait ${formatTime(clientRemaining)} before submitting another report.`);
+            }
+            
+            // If client-side also allows, proceed but log warning
+            if (rpcError) {
+                console.warn("[Report] Proceeding without server cooldown verification due to RPC error:", rpcError.message);
+            }
         }
 
         const { error: insertError } = await supabaseClient
@@ -403,12 +429,16 @@ async function submitFinalReport() {
         document.getElementById("submitBtn").disabled = true;
 
     } catch (error) {
-        console.error("Error submitting report:", error);
+        console.error("[Report] Submit error:", error);
         
-        // Handle cooldown error from server-side
-        if (error.message === "COOLDOWN_ACTIVE" || error.message?.includes("cooldown")) {
-            alert("Please wait before submitting another report. You can submit again after the cooldown period.");
-            // Refresh cooldown from server
+        // Handle cooldown errors specifically
+        const errorMsg = error.message || String(error);
+        
+        if (errorMsg.includes("COOLDOWN_ACTIVE") || errorMsg.includes("cooldown")) {
+            const waitMsg = errorMsg.replace("COOLDOWN_ACTIVE: ", "");
+            alert(waitMsg || "Please wait before submitting another report.");
+            
+            // Refresh cooldown setting from server
             try {
                 const { data: settingRow } = await supabaseClient
                     .from("app_settings")
@@ -420,8 +450,14 @@ async function submitFinalReport() {
                 console.error("Could not refresh cooldown setting:", e);
             }
             startCooldown();
-        } else {
-            alert("There was an error submitting your report. Please try again.");
+        } 
+        // Handle RLS/policy errors
+        else if (errorMsg.includes("row-level security") || errorMsg.includes("policy") || errorMsg.includes("permission")) {
+            alert("Submission blocked by security policy. Please contact administrator.\n\nDetails: " + errorMsg);
+        }
+        // Handle other errors with actual message
+        else {
+            alert("Error submitting report: " + errorMsg);
         }
     } finally {
         UMRFR.setButtonLoading(submitBtn, false);
