@@ -249,12 +249,53 @@ document.addEventListener("DOMContentLoaded", async () => {
             `Logged in as ${studentProfile.first_name} ${studentProfile.last_name} (${studentProfile.student_id})`;
     }
 
+    // ===== SYNC COOLDOWN FROM SERVER ON PAGE LOAD =====
+    async function syncCooldownFromServer() {
+        try {
+            console.log("[Report] Fetching latest submit time from server...");
+            const { data: tickets, error } = await supabaseClient
+                .from("fault_tickets")
+                .select("submitted_at")
+                .eq("student_user_id", currentSession.user.id)
+                .order("submitted_at", { ascending: false })
+                .limit(1);
+
+            if (error) throw error;
+
+            if (tickets && tickets.length > 0 && tickets[0].submitted_at) {
+                const lastSubmit = new Date(tickets[0].submitted_at).getTime();
+                const elapsed = Date.now() - lastSubmit;
+                const remaining = COOLDOWN_MS - elapsed;
+
+                console.log("[Report] Last submit:", new Date(lastSubmit).toLocaleString(), "| Remaining:", remaining, "ms");
+
+                if (remaining > 0) {
+                    // Store in localStorage so timer UI works
+                    localStorage.setItem(COOLDOWN_KEY, lastSubmit.toString());
+                    startCooldown();
+                    console.log("[Report] Cooldown active — started timer UI");
+                } else {
+                    // Expired — clear any stale localStorage
+                    localStorage.removeItem(COOLDOWN_KEY);
+                }
+            }
+        } catch (err) {
+            console.warn("[Report] Could not sync cooldown from server:", err.message);
+            // Fall back to localStorage only
+            if (getRemainingCooldown() > 0) startCooldown();
+        }
+    }
+
+    // Run sync on page load
+    await syncCooldownFromServer();
+    // ===== END SYNC =====
+
     document.getElementById("logoutBtn").addEventListener("click", async () => {
         await supabaseClient.auth.signOut();
         window.location.href = "index.html";
     });
 
-    if (getRemainingCooldown() > 0) startCooldown();
+    // (localStorage fallback already handled by syncCooldownFromServer)
 
     const classroomName = document.getElementById("classroomName");
     const consentCheck = document.getElementById("consentCheck");
