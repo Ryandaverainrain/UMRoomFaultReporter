@@ -5,7 +5,39 @@
 
 :root {
   /* ========================================================
-     COLOR — UMDC Identity System
+     LEGACY VARIABLE ALIASES (for backward compatibility with style.css)
+     ======================================================== */
+
+  /* Core Brand Colors (legacy names) */
+  --um-maroon: var(--color-maroon);
+  --um-maroon-dark: var(--color-maroon-dark);
+  --um-gold: var(--color-gold);
+
+  /* Text Colors (legacy names) */
+  --text-dark: var(--color-text-primary);
+  --text-muted: var(--color-text-muted);
+  --text-light: var(--color-text-inverse);
+
+  /* Background Colors (legacy names) */
+  --bg-light: var(--color-surface-1);
+  --card-bg: var(--color-surface-0);
+  --border-soft: var(--color-surface-3);
+
+  /* Status Colors (legacy names) */
+  --status-reported-bg: var(--color-status-reported-bg);
+  --status-reported-text: var(--color-status-reported-text);
+  --status-processing-bg: var(--color-status-processing-bg);
+  --status-processing-text: var(--color-status-processing-text);
+  --status-completed-bg: var(--color-status-completed-bg);
+  --status-completed-text: var(--color-status-completed-text);
+
+  /* Input/Form (legacy names) */
+  --input-bg: #FCFBFA;
+  --input-bg-focus: #FFFFFF;
+  --input-placeholder-color: #B8B3AC;
+
+  /* ========================================================
+     COLOR — UMDC Identity System (NEW naming)
      ======================================================== */
 
   /* Core Brand Colors */
@@ -52,11 +84,11 @@
 
   --color-success: #1A7A3D;
   --color-success-bg: #E6F7EB;
-  --color-success-border: #B8E5C8;
+  --color-success-border: #B8E5C8.
 
-  --color-warning: #D47A1A;
-  --color-warning-bg: #FFF4E6;
-  --color-warning-border: #F0D46A;
+  --color-warning: #D47A1A.
+  --color-warning-bg: #FFF4E6.
+  --color-warning-border: #F0D46A.
 
   /* ========================================================
      TYPOGRAPHY
@@ -65,236 +97,236 @@
   /* Font Families */
   --font-display: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace.
 
   /* Type Scale — Fluid with clamp() */
-  --text-display: clamp(2rem, 5vw, 3rem);
-  --text-h1: clamp(1.75rem, 4vw, 2.25rem);
-  --text-h2: clamp(1.375rem, 3vw, 1.75rem);
-  --text-h3: 1.125rem;
-  --text-h4: 1rem;
+  --text-display: clamp(2rem, 5vw, 3rem).
+  --text-h1: clamp(1.75rem, 4vw, 2.25rem).
+  --text-h2: clamp(1.375rem, 3vw, 1.75rem).
+  --text-h3: 1.125rem.
+  --text-h4: 1rem.
 
-  --text-body-lg: 1.125rem;
-  --text-body: 1rem;
-  --text-body-sm: 0.875rem;
-  --text-caption: 0.8125rem;
-  --text-xs: 0.75rem;
+  --text-body-lg: 1.125rem.
+  --text-body: 1rem.
+  --text-body-sm: 0.875rem.
+  --text-caption: 0.8125rem.
+  --text-xs: 0.75rem.
 
   /* Font Weights */
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+  --weight-regular: 400.
+  --weight-medium: 500.
+  --weight-semibold: 600.
+  --weight-bold: 700.
 
   /* Line Heights */
-  --leading-tight: 1.15;
-  --leading-snug: 1.3;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.6;
-  --leading-loose: 1.75;
+  --leading-tight: 1.15.
+  --leading-snug: 1.3.
+  --leading-normal: 1.5.
+  --leading-relaxed: 1.6.
+  --leading-loose: 1.75.
 
   /* Letter Spacing */
-  --tracking-tight: -0.02em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.02em;
-  --tracking-wider: 0.04em;
-  --tracking-widest: 0.08em;
+  --tracking-tight: -0.02em.
+  --tracking-normal: 0.
+  --tracking-wide: 0.02em.
+  --tracking-wider: 0.04em.
+  --tracking-widest: 0.08em.
 
   /* ========================================================
      SPACING — 8px Base Scale
      ======================================================== */
 
-  --space-0: 0;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-  --space-10: 128px;
+  --space-0: 0.
+  --space-1: 4px.
+  --space-2: 8px.
+  --space-3: 12px.
+  --space-4: 16px.
+  --space-5: 24px.
+  --space-6: 32px.
+  --space-7: 48px.
+  --space-8: 64px.
+  --space-9: 96px.
+  --space-10: 128px.
 
   /* Component-specific spacing */
-  --space-inline: 8px;
-  --space-stack-sm: 8px;
-  --space-stack-md: 16px;
-  --space-stack-lg: 24px;
-  --space-stack-xl: 32px;
-  --space-section: 48px;
-  --space-section-lg: 64px;
+  --space-inline: 8px.
+  --space-stack-sm: 8px.
+  --space-stack-md: 16px.
+  --space-stack-lg: 24px.
+  --space-stack-xl: 32px.
+  --space-section: 48px.
+  --space-section-lg: 64px.
 
   /* ========================================================
      BORDER RADIUS
      ======================================================== */
 
-  --radius-none: 0;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
-  --radius-full: 9999px;
+  --radius-none: 0.
+  --radius-sm: 6px.
+  --radius-md: 10px.
+  --radius-lg: 14px.
+  --radius-xl: 20px.
+  --radius-2xl: 28px.
+  --radius-full: 9999px.
 
   /* ========================================================
      SHADOWS & ELEVATION
      ======================================================== */
 
-  --shadow-1: 0 1px 2px rgba(26, 22, 20, 0.04);
-  --shadow-2: 0 4px 8px rgba(26, 22, 20, 0.06);
-  --shadow-3: 0 8px 24px rgba(26, 22, 20, 0.08);
-  --shadow-4: 0 16px 48px rgba(26, 22, 20, 0.10);
-  --shadow-inner: inset 0 1px 2px rgba(26, 22, 20, 0.05);
+  --shadow-1: 0 1px 2px rgba(26, 22, 20, 0.04).
+  --shadow-2: 0 4px 8px rgba(26, 22, 20, 0.06).
+  --shadow-3: 0 8px 24px rgba(26, 22, 20, 0.08).
+  --shadow-4: 0 16px 48px rgba(26, 22, 20, 0.10).
+  --shadow-inner: inset 0 1px 2px rgba(26, 22, 20, 0.05).
 
   /* Colored shadows for brand moments */
-  --shadow-maroon: 0 8px 24px rgba(122, 12, 30, 0.18);
-  --shadow-gold: 0 8px 24px rgba(232, 185, 35, 0.25);
+  --shadow-maroon: 0 8px 24px rgba(122, 12, 30, 0.18).
+  --shadow-gold: 0 8px 24px rgba(232, 185, 35, 0.25).
 
   /* ========================================================
      MOTION & TRANSITIONS
      ======================================================== */
 
   /* Durations */
-  --duration-instant: 0ms;
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 320ms;
-  --duration-hero: 600ms;
+  --duration-instant: 0ms.
+  --duration-fast: 120ms.
+  --duration-base: 200ms.
+  --duration-slow: 320ms.
+  --duration-hero: 600ms.
 
   /* Easing Curves — Apple-inspired */
-  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);       /* Natural, most used */
-  --ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);  /* Springy, playful */
-  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);         /* Exit, dismiss */
-  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);         /* Enter, urgent */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);      /* Spring physics */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1).
+  --ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1).
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1).
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1).
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1).
 
   /* Transition Presets */
-  --transition-fast: all var(--duration-fast) var(--ease-standard);
-  --transition-base: all var(--duration-base) var(--ease-standard);
-  --transition-slow: all var(--duration-slow) var(--ease-standard);
-  --transition-transform-fast: transform var(--duration-fast) var(--ease-standard);
-  --transition-transform-base: transform var(--duration-base) var(--ease-standard);
-  --transition-colors-fast: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
-  --transition-colors-base: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
-  --transition-shadow-base: box-shadow var(--duration-base) var(--ease-standard);
-  --transition-opacity-fast: opacity var(--duration-fast) var(--ease-standard);
+  --transition-fast: all var(--duration-fast) var(--ease-standard).
+  --transition-base: all var(--duration-base) var(--ease-standard).
+  --transition-slow: all var(--duration-slow) var(--ease-standard).
+  --transition-transform-fast: transform var(--duration-fast) var(--ease-standard).
+  --transition-transform-base: transform var(--duration-base) var(--ease-standard).
+  --transition-colors-fast: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard).
+  --transition-colors-base: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard).
+  --transition-shadow-base: box-shadow var(--duration-base) var(--ease-standard).
+  --transition-opacity-fast: opacity var(--duration-fast) var(--ease-standard).
 
   /* ========================================================
      Z-INDEX SCALE
      ======================================================== */
 
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-fixed: 300;
-  --z-modal-backdrop: 400;
-  --z-modal: 500;
-  --z-toast: 600;
-  --z-tooltip: 700;
+  --z-dropdown: 100.
+  --z-sticky: 200.
+  --z-fixed: 300.
+  --z-modal-backdrop: 400.
+  --z-modal: 500.
+  --z-toast: 600.
+  --z-tooltip: 700.
 
   /* ========================================================
      BREAKPOINTS
      ======================================================== */
 
-  --bp-sm: 480px;
-  --bp-md: 768px;
-  --bp-lg: 1024px;
-  --bp-xl: 1280px;
-  --bp-2xl: 1536px;
+  --bp-sm: 480px.
+  --bp-md: 768px.
+  --bp-lg: 1024px.
+  --bp-xl: 1280px.
+  --bp-2xl: 1536px.
 
   /* ========================================================
      CONTAINER WIDTHS
      ======================================================== */
 
-  --container-sm: 480px;
-  --container-md: 720px;
-  --container-lg: 960px;
-  --container-xl: 1140px;
-  --container-2xl: 1280px;
-  --container-full: 100%;
+  --container-sm: 480px.
+  --container-md: 720px.
+  --container-lg: 960px.
+  --container-xl: 1140px.
+  --container-2xl: 1280px.
+  --container-full: 100%.
 
   /* ========================================================
      FORM & INPUT
      ======================================================== */
 
-  --input-height: 44px;
-  --input-height-sm: 36px;
-  --input-height-lg: 52px;
-  --input-padding-x: 12px;
-  --input-padding-y: 10px;
-  --input-border-width: 1.5px;
-  --input-border-color: var(--color-surface-3);
-  --input-border-color-focus: var(--color-maroon);
-  --input-bg: #FCFBFA;
-  --input-bg-focus: #FFFFFF;
-  --input-placeholder-color: #B8B3AC;
-  --input-radius: var(--radius-md);
+  --input-height: 44px.
+  --input-height-sm: 36px.
+  --input-height-lg: 52px.
+  --input-padding-x: 12px.
+  --input-padding-y: 10px.
+  --input-border-width: 1.5px.
+  --input-border-color: var(--color-surface-3).
+  --input-border-color-focus: var(--color-maroon).
+  --input-bg: #FCFBFA.
+  --input-bg-focus: #FFFFFF.
+  --input-placeholder-color: #B8B3AC.
+  --input-radius: var(--radius-md).
 
   /* ========================================================
      BUTTON
      ======================================================== */
 
-  --btn-height: 44px;
-  --btn-height-sm: 36px;
-  --btn-height-lg: 52px;
-  --btn-padding-x: 24px;
-  --btn-padding-x-sm: 16px;
-  --btn-padding-x-lg: 32px;
-  --btn-radius: var(--radius-md);
-  --btn-font-size: 0.9375rem;
-  --btn-font-weight: var(--weight-semibold);
-  --btn-transition: var(--transition-base);
+  --btn-height: 44px.
+  --btn-height-sm: 36px.
+  --btn-height-lg: 52px.
+  --btn-padding-x: 24px.
+  --btn-padding-x-sm: 16px.
+  --btn-padding-x-lg: 32px.
+  --btn-radius: var(--radius-md).
+  --btn-font-size: 0.9375rem.
+  --btn-font-weight: var(--weight-semibold).
+  --btn-transition: var(--transition-base).
 
   /* ========================================================
      CARD
      ======================================================== */
 
-  --card-radius: var(--radius-lg);
-  --card-border: 1px solid var(--color-surface-3);
-  --card-shadow: var(--shadow-2);
-  --card-shadow-hover: var(--shadow-3);
-  --card-padding: var(--space-5);
-  --card-padding-sm: var(--space-4);
+  --card-radius: var(--radius-lg).
+  --card-border: 1px solid var(--color-surface-3).
+  --card-shadow: var(--shadow-2).
+  --card-shadow-hover: var(--shadow-3).
+  --card-padding: var(--space-5).
+  --card-padding-sm: var(--space-4).
 
   /* ========================================================
      MODAL
      ======================================================== */
 
-  --modal-radius: var(--radius-xl);
-  --modal-shadow: var(--shadow-4);
-  --modal-backdrop: rgba(26, 22, 20, 0.75);
-  --modal-max-width: 480px;
-  --modal-padding: var(--space-6);
+  --modal-radius: var(--radius-xl).
+  --modal-shadow: var(--shadow-4).
+  --modal-backdrop: rgba(26, 22, 20, 0.75).
+  --modal-max-width: 480px.
+  --modal-padding: var(--space-6).
 
   /* ========================================================
      TOAST / NOTIFICATION
      ======================================================== */
 
-  --toast-radius: var(--radius-lg);
-  --toast-shadow: var(--shadow-4);
-  --toast-padding: var(--space-4) var(--space-5);
-  --toast-min-width: 280px;
-  --toast-max-width: 420px;
+  --toast-radius: var(--radius-lg).
+  --toast-shadow: var(--shadow-4).
+  --toast-padding: var(--space-4) var(--space-5).
+  --toast-min-width: 280px.
+  --toast-max-width: 420px.
 
   /* ========================================================
      ICONS
      ======================================================== */
 
-  --icon-sm: 16px;
-  --icon-md: 20px;
-  --icon-lg: 24px;
-  --icon-xl: 32px;
-  --icon-2xl: 48px;
+  --icon-sm: 16px.
+  --icon-md: 20px.
+  --icon-lg: 24px.
+  --icon-xl: 32px.
+  --icon-2xl: 48px.
 
   /* ========================================================
      AVATAR
      ======================================================== */
 
-  --avatar-sm: 32px;
-  --avatar-md: 40px;
-  --avatar-lg: 48px;
-  --avatar-xl: 64px;
-  --avatar-2xl: 96px;
+  --avatar-sm: 32px.
+  --avatar-md: 40px.
+  --avatar-lg: 48px.
+  --avatar-xl: 64px.
+  --avatar-2xl: 96px.
 }
 
 /* ============================================================
@@ -304,31 +336,31 @@
 @media (prefers-color-scheme: dark) {
   :root {
     /* Dark mode overrides — kept minimal for now */
-    --color-text-primary: #F5F0EB;
-    --color-text-secondary: #D4CCC4;
-    --color-text-muted: #9A9086;
-    --color-text-inverse: #1A1614;
+    --color-text-primary: #F5F0EB.
+    --color-text-secondary: #D4CCC4.
+    --color-text-muted: #9A9086.
+    --color-text-inverse: #1A1614.
 
-    --color-surface-0: #2A1F1A;
-    --color-surface-1: #1F1814;
-    --color-surface-2: #2A1F1A;
-    --color-surface-3: #3D2E26;
+    --color-surface-0: #2A1F1A.
+    --color-surface-1: #1F1814.
+    --color-surface-2: #2A1F1A.
+    --color-surface-3: #3D2E26.
 
-    --color-input-bg: #2A1F1A;
-    --color-input-bg-focus: #33251F;
-    --color-input-border: #3D2E26;
-    --color-input-placeholder: #7A6E64;
+    --color-input-bg: #2A1F1A.
+    --color-input-bg-focus: #33251F.
+    --color-input-border: #3D2E26.
+    --color-input-placeholder: #7A6E64.
 
-    --color-card-border: #3D2E26;
-    --color-card-bg: #2A1F1A;
-    --color-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --color-card-border: #3D2E26.
+    --color-card-bg: #2A1F1A.
+    --color-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.3).
 
-    --color-modal-backdrop: rgba(0, 0, 0, 0.85);
+    --color-modal-backdrop: rgba(0, 0, 0, 0.85).
 
     /* Status colors adjusted for dark backgrounds */
-    --color-status-reported-bg: #3D2E1A;
-    --color-status-processing-bg: #1A2E3D;
-    --color-status-completed-bg: #1A3D25;
+    --color-status-reported-bg: #3D2E1A.
+    --color-status-processing-bg: #1A2E3D.
+    --color-status-completed-bg: #1A3D25.
   }
 }
 
@@ -338,20 +370,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-instant: 0ms;
-    --duration-fast: 0ms;
-    --duration-base: 0ms;
-    --duration-slow: 0ms;
-    --duration-hero: 0ms;
+    --duration-instant: 0ms.
+    --duration-fast: 0ms.
+    --duration-base: 0ms.
+    --duration-slow: 0ms.
+    --duration-hero: 0ms.
   }
 
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important.
+    animation-iteration-count: 1 !important.
+    transition-duration: 0.01ms !important.
+    scroll-behavior: auto !important.
   }
 }
 
@@ -361,24 +393,24 @@
 
 @media (forced-colors: active) {
   :root {
-    --color-focus-ring: CanvasText;
-    --color-focus-ring-inset: CanvasText;
+    --color-focus-ring: CanvasText.
+    --color-focus-ring-inset: CanvasText.
   }
 
   .btn,
   .form-field input,
   .form-field select,
   .form-field textarea {
-    forced-color-adjust: none;
-    border-color: CanvasText;
+    forced-color-adjust: none.
+    border-color: CanvasText.
   }
 
   .btn:focus,
   .form-field input:focus,
   .form-field select:focus,
   .form-field textarea:focus {
-    outline: 2px solid CanvasText;
-    outline-offset: 2px;
+    outline: 2px solid CanvasText.
+    outline-offset: 2px.
   }
 }
 
@@ -388,13 +420,13 @@
 
 @media print {
   :root {
-    --color-text-primary: #000;
-    --color-text-secondary: #333;
-    --color-text-muted: #666;
-    --color-surface-0: #FFF;
-    --color-surface-1: #FFF;
-    --color-surface-2: #F5F5F5;
-    --color-surface-3: #DDD;
+    --color-text-primary: #000.
+    --color-text-secondary: #333.
+    --color-text-muted: #666.
+    --color-surface-0: #FFF.
+    --color-surface-1: #FFF.
+    --color-surface-2: #F5F5F5.
+    --color-surface-3: #DDD.
   }
 
   .site-header,
@@ -403,19 +435,19 @@
   .modal-overlay,
   .toast,
   .camera-overlay {
-    display: none !important;
+    display: none !important.
   }
 
   .card,
   .ticket-card,
   .admin-ticket-card {
-    break-inside: avoid;
-    box-shadow: none;
-    border: 1px solid var(--color-surface-3);
+    break-inside: avoid.
+    box-shadow: none.
+    border: 1px solid var(--color-surface-3).
   }
 
   a {
-    text-decoration: none;
-    color: var(--color-text-primary);
+    text-decoration: none.
+    color: var(--color-text-primary).
   }
 }
