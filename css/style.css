@@ -10,13 +10,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ============================================================
-   IMPORT MODULAR CSS SYSTEM
+   IMPORT MODULAR CSS SYSTEM (absolute paths for Vercel)
    ============================================================ */
 
-@import 'design-tokens.css';
-@import 'components.css';
-@import 'layout.css';
-@import 'motion.css';
+@import '/css/design-tokens.css';
+@import '/css/components.css';
+@import '/css/layout.css';
+@import '/css/motion.css';
 
 /* ============================================================
    PAGE-SPECIFIC STYLES (kept for backward compatibility)
@@ -1293,6 +1293,11 @@ button:disabled {
   line-height: var(--leading-relaxed);
 }
 
+#emailSentModal .btn {
+  margin-top: var(--space-4);
+  width: 100%;
+}
+
 /* Form Row for Register */
 .form-row {
   display: grid;
@@ -1463,24 +1468,14 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
+  font-size: 2.2rem;
   font-weight: var(--weight-bold);
   font-family: var(--font-display);
-  margin: 0 auto var(--space-4);
+  margin: 0 auto 16px;
 }
 
-.profile-card h2 {
-  color: var(--color-maroon);
-  margin-bottom: var(--space-1);
-  font-size: var(--text-h2);
-}
-
-.profile-card .role {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  margin-bottom: var(--space-6);
-}
-
+.profile-card h2 { color: var(--color-maroon); margin-bottom: 2px; }
+.profile-card p.role { color: var(--color-text-muted); font-size: 0.88rem; margin-bottom: 24px; }
 .profile-coming-soon {
   background: var(--color-surface-2);
   border-radius: var(--radius-md);
@@ -1549,53 +1544,51 @@ button:disabled {
    ============================================================ */
 
 .login-container {
-  max-width: 420px;
-  margin: var(--space-10) auto;
-  padding: var(--space-6);
-}
-
-.login-header {
+  max-width: 400px;
+  margin: 70px auto;
+  background: var(--color-surface-0);
+  padding: 30px 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  border: 1px solid var(--color-surface-3);
   text-align: center;
-  margin-bottom: var(--space-6);
 }
 
-.login-header h2 {
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
+.login-container h2 {
   color: var(--color-maroon);
-  margin-bottom: var(--space-1);
+  margin-bottom: 6px;
 }
 
-.login-header p {
-  color: var(--color-text-muted);
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
 }
 
-.login-form .form-group {
-  margin-bottom: var(--space-5);
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
 }
 
-.login-form .btn {
+.form-group input {
   width: 100%;
-  margin-top: var(--space-2);
+  padding: 11px 12px;
+  border: 1.5px solid var(--color-surface-3);
+  border-radius: 8px;
+  font-size: 0.92rem;
 }
 
-.login-footer {
-  text-align: center;
-  margin-top: var(--space-6);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-surface-3);
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-maroon);
 }
 
-.login-footer a {
-  color: var(--color-maroon);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-  transition: var(--transition-colors-fast);
-}
-
-.login-footer a:hover {
-  color: var(--color-maroon-dark);
-  text-decoration: underline;
+.error-message {
+  color: #B00020;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  display: none;
 }
 
 /* ============================================================
