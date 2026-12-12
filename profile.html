@@ -3,84 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your profile information for UM Digos College Classroom Fault Reporter.">
   <title>UM Digos College — Classroom Fault Reporter | Profile</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <link rel="stylesheet" href="css/student-dashboard.css?v=20260909e">
-  <style>
-    .profile-card {
-      max-width: 420px;
-      margin: 60px auto;
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 40px 30px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-      border: 1px solid var(--border-soft);
-    }
-    .profile-avatar-large {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1a1a1a, #2b0d13 60%, var(--um-maroon));
-      border: 2px solid var(--um-gold);
-      color: var(--um-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      font-weight: 700;
-      font-family: 'Poppins', sans-serif;
-      margin: 0 auto 16px;
-    }
-    .profile-card h2 { color: var(--um-maroon); margin-bottom: 2px; }
-    .profile-card p.role { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px; }
-    .profile-coming-soon {
-      background: var(--bg-light);
-      border-radius: 10px;
-      padding: 16px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="index.html" class="home-btn" aria-label="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="student-dashboard.html">Dashboard</a>
-      <a href="index.html">Home</a>
-      <a href="login.html">Admin Login</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Back to Dashboard">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="student-dashboard.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="report.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Report a Fault</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="my-reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>My Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="profile-card">
-    <div class="profile-avatar-large" id="profileAvatar">?</div>
-    <h2 id="profileName">Loading...</h2>
-    <p class="role" id="profileRole"></p>
+  <!-- MAIN CONTENT -->
+  <main class="page-main page-main-narrow" role="main">
+    <article class="profile-card reveal">
+      <div class="profile-avatar-large" id="profileAvatar" aria-hidden="true">?</div>
+      <h2 id="profileName">Loading...</h2>
+      <p class="role" id="profileRole"></p>
 
-    <div class="profile-coming-soon">
-      Profile settings are coming in a future update. For now you can view your info here.
-    </div>
+      <div class="profile-coming-soon">
+        Profile settings are coming in a future update. For now you can view your info here.
+      </div>
 
-    <p style="margin-top: 20px;"><a href="student-dashboard.html" class="link-btn">← Back to Dashboard</a></p>
+      <p style="margin-top: var(--space-6);"><a href="student-dashboard.html" class="link-btn">← Back to Dashboard</a></p>
+    </article>
   </main>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="student-dashboard.html" class="drawer-item drawer-item-active">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="report.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Report a Fault</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="my-reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>My Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>About the System</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20260909e"></script>
-  <script src="js/profile.js?v=20260909e"></script>
+  <script src="js/main.js?v=20261212a"></script>
+  <script src="js/profile.js?v=20261212a"></script>
 </body>
 </html>

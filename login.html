@@ -3,99 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administrator login for UM Digos College Classroom Fault Reporter — Authorized maintenance personnel only.">
   <title>UM Digos College — Classroom Fault Reporter | Admin Login</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <style>
-    .login-container {
-      max-width: 400px;
-      margin: 70px auto;
-      background: var(--card-bg);
-      padding: 30px 28px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-      border: 1px solid var(--border-soft);
-      text-align: center;
-    }
-    .login-container h2 {
-      color: var(--um-maroon);
-      margin-bottom: 6px;
-    }
-    .form-group {
-      margin-bottom: 15px;
-      text-align: left;
-    }
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-    .form-group input:focus {
-      outline: none;
-      border-color: var(--um-maroon);
-    }
-    .error-message {
-      color: #B00020;
-      font-size: 0.85rem;
-      margin-bottom: 15px;
-      display: none;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="index.html" class="home-btn" aria-label="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="index.html">Home</a>
-      <a href="student-login.html">Report Issue</a>
-      <a href="reports.html">Active Reports</a>
-      <a href="about.html">About the System</a>
-      <a href="login.html">Admin Login</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="index.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Home">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="index.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="student-login.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
+              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
+            </svg>
+            <span>Student Login / Register</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+          <a href="login.html" class="drawer-item drawer-item-active">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+            </svg>
+            <span>Admin Login</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="login-container">
-    <h2>Administrator Login</h2>
-    <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.88rem;">Authorized maintenance personnel only.</p>
+  <!-- MAIN CONTENT -->
+  <main class="page-main page-main-narrow" role="main">
+    <article class="login-container reveal">
+      <header class="login-header">
+        <div class="login-icon" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+          </svg>
+        </div>
+        <h2>Administrator Login</h2>
+        <p>Authorized maintenance personnel only.</p>
+      </header>
 
-    <p id="errorMessage" class="error-message">Invalid email or password.</p>
+      <div id="errorMessage" class="alert alert-error" hidden role="alert"></div>
 
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="adminEmail">Email Address</label>
-        <input type="email" id="adminEmail" placeholder="admin@umdc.edu.ph" required>
-      </div>
-      <div class="form-group">
-        <label for="adminPassword">Password</label>
-        <input type="password" id="adminPassword" placeholder="••••••••" required>
-      </div>
-      <button type="submit" id="loginBtn" class="btn btn-primary" style="margin-top: 10px;">Log In</button>
-    </form>
+      <form id="loginForm" novalidate>
+        <div class="form-field">
+          <label for="adminEmail" class="form-field-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="adminEmail" name="adminEmail" class="form-field-input" placeholder="admin@umdc.edu.ph" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="adminPassword" class="form-field-label">Password <span class="required" aria-hidden="true">*</span></label>
+          <div class="password-field">
+            <input type="password" id="adminPassword" name="adminPassword" class="form-field-input" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" data-target="adminPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">Log In</button>
+      </form>
+
+      <footer class="login-footer">
+        <a href="index.html" class="link-btn">← Back to Home</a>
+      </footer>
+    </article>
   </main>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="student-login.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
+          <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
+        </svg>
+        <span>Student Login / Register</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>About the System</span>
+      </a>
+      <a href="login.html" class="drawer-item drawer-item-active">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+        </svg>
+        <span>Admin Login</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20260909e"></script>
-  <script src="js/auth.js?v=20260909e"></script>
+  <script src="js/main.js?v=20261212a"></script>
+  <script src="js/auth.js?v=20261212a"></script>
 </body>
 </html>

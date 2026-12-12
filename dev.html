@@ -3,93 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>UM Digos College — Classroom Fault Reporter | Secret Dev Page</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <style>
-    .dev-container {
-      max-width: 600px;
-      margin: 60px auto;
-      padding: 0 20px;
-      text-align: center;
-    }
-
-    .dev-card {
-      background: #111; /* Dark background for the secret page */
-      color: #00ffcc; /* Cool hacker-style text color */
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      border: 2px solid #00ffcc;
-    }
-
-    .dev-card h2 {
-      color: #fff;
-      margin-bottom: 5px;
-      font-size: 2rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .dev-card h3 {
-      color: var(--um-maroon);
-      background: #fff;
-      display: inline-block;
-      padding: 5px 15px;
-      border-radius: 20px;
-      margin-bottom: 25px;
-      font-size: 0.9rem;
-    }
-
-    .dev-info {
-      font-size: 1.2rem;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .dev-info span {
-      color: #fff;
-      font-weight: bold;
-    }
-
-    .easter-egg-note {
-      font-size: 0.8rem;
-      color: #666;
-      margin-top: 20px;
-      font-style: italic;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
 </head>
 <body>
-
-  <!-- SECURE HEADER -->
-  <header>
-    <div class="logo-container">
-      <div class="system-title">
-        <h1 style="color: #00ffcc;">/// EASTER EGG FOUND</h1>
+  <!-- DEV HEADER -->
+  <header class="site-header dev-header" role="banner">
+    <div class="header-inner">
+      <div class="logo-container">
+        <div class="system-title">
+          <h1 style="color: var(--color-gold);">/// EASTER EGG FOUND</h1>
+        </div>
       </div>
-    </div>
-    <div class="dropdown-menu">
-      <a href="about.html" style="color: #fff;">Return to Normal Site</a>
     </div>
   </header>
 
-  <main class="dev-container">
-    <div class="dev-card">
-      <h2>R4rainrain</h2>
-      <h3>Lead Developer & Creator</h3>
-      
+  <!-- MAIN CONTENT -->
+  <main class="page-main page-main-narrow" role="main">
+    <article class="dev-card reveal">
+      <header class="dev-card-header">
+        <span class="dev-badge">DEV MODE</span>
+        <h2>R4rainrain</h2>
+        <h3>Lead Developer &amp; Creator</h3>
+      </header>
+
       <div class="dev-info">
         <p>Program: <span>BSIT 2nd Year</span></p>
-        <p>Institution: <span>University of Mindanao</span></p>
+        <p>Institution: <span>University of Mindanao Digos College</span></p>
       </div>
 
-      <p style="color: #ccc; font-size: 0.95rem;">
-        "You found the secret dev page! This system was entirely hand-coded from scratch, connecting a custom UI to a live cloud database."
-      </p>
+      <blockquote class="dev-quote">
+        <p>"You found the secret dev page! This system was entirely hand-coded from scratch, connecting a custom UI to a live cloud database."</p>
+      </blockquote>
 
-      <p class="easter-egg-note">Access Code: devryan | Status: Verified</p>
-    </div>
+      <div class="dev-details">
+        <h4>Tech Stack</h4>
+        <ul class="dev-stack">
+          <li><span class="stack-label">Frontend:</span> Vanilla HTML5, CSS3 (Custom Properties), ES6+ JavaScript</li>
+          <li><span class="stack-label">Backend:</span> Supabase (PostgreSQL, Auth, Storage)</li>
+          <li><span class="stack-label">Hosting:</span> Vercel (Static)</li>
+          <li><span class="stack-label">Database:</span> PostgreSQL with Row Level Security</li>
+          <li><span class="stack-label">Auth:</span> Supabase Auth (Email OTP)</li>
+          <li><span class="stack-label">Storage:</span> Supabase Storage (fault-images bucket)</li>
+        </ul>
+
+        <h4>Key Features Implemented</h4>
+        <ul class="dev-stack">
+          <li>Student authentication with email OTP (registration, activation, password reset)</li>
+          <li>Camera-based fault reporting with reference point selection</li>
+          <li>Canvas-based photo annotation (up to 2 arrows)</li>
+          <li>Real-time status tracking (Reported → Processing → Completed)</li>
+          <li>Admin dashboard with student roster, status management, bulk actions</li>
+          <li>Server-side cooldown enforcement via Supabase RPC</li>
+          <li>XSS protection via HTML escaping</li>
+          <li>Cross-browser cooldown sync via database</li>
+        </ul>
+      </div>
+
+      <div class="dev-footer">
+        <p class="easter-egg-note">Access Code: <code>devryan</code> | Status: <span class="status-verified">Verified</span></p>
+        <a href="about.html" class="btn btn-tertiary">← Return to Normal Site</a>
+      </div>
+    </article>
   </main>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>Return to Normal Site</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js?v=20261212a"></script>
 </body>
 </html>

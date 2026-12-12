@@ -3,69 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student dashboard for UM Digos College Classroom Fault Reporter — Report faults, track submissions, and view campus-wide reports.">
   <title>UM Digos College — Classroom Fault Reporter | Student Dashboard</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <link rel="stylesheet" href="css/student-dashboard.css?v=20260909e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="index.html" class="home-btn" aria-label="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="index.html">Home</a>
-      <a href="about.html">About the System</a>
-      <a href="login.html">Admin Login</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Dashboard">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="student-dashboard.html" class="drawer-item drawer-item-active">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="report.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Report a Fault</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="my-reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>My Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="dashboard-container">
-    <a href="profile.html" class="dashboard-identity">
-      <div class="dashboard-avatar" id="dashboardAvatar">?</div>
+  <!-- MAIN CONTENT -->
+  <main class="page-main dashboard-container" role="main">
+    <!-- USER IDENTITY -->
+    <article class="dashboard-identity reveal">
+      <div class="dashboard-avatar" id="dashboardAvatar" aria-hidden="true">?</div>
       <div class="dashboard-identity-text">
         <h2 id="dashboardWelcome">Welcome!</h2>
         <p class="subtext" id="dashboardSub"></p>
       </div>
-      <div class="dashboard-identity-arrow">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <div class="dashboard-identity-arrow" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18L15 12L9 6"></path>
+        </svg>
       </div>
-    </a>
+    </article>
 
-    <div class="dashboard-grid">
-      <a href="report.html" class="dashboard-card">
-        <div class="dashboard-card-icon">📋</div>
-        <h3>Report a Fault</h3>
-        <p>Spotted something broken? Report it here.</p>
-      </a>
-      <a href="reports.html" class="dashboard-card">
-        <div class="dashboard-card-icon">🗂️</div>
-        <h3>Active Reports</h3>
-        <p>Browse all reports and their status.</p>
-      </a>
-      <a href="my-reports.html" class="dashboard-card">
-        <div class="dashboard-card-icon">📄</div>
-        <h3>My Reports</h3>
-        <p>View and edit reports you've submitted.</p>
-      </a>
+    <!-- STATS OVERVIEW -->
+    <div class="stats-bar" role="region" aria-label="Your statistics">
+      <article class="stat-card stat-submitted reveal">
+        <span class="stat-value" id="statSubmitted">0</span>
+        <span class="stat-label">Reports Submitted</span>
+      </article>
+      <article class="stat-card stat-active reveal" style="animation-delay: 100ms;">
+        <span class="stat-value" id="statActive">0</span>
+        <span class="stat-label">Being Processed</span>
+      </article>
+      <article class="stat-card stat-completed reveal" style="animation-delay: 200ms;">
+        <span class="stat-value" id="statCompleted">0</span>
+        <span class="stat-label">Resolved</span>
+      </article>
     </div>
 
-    <button type="button" id="logoutBtn" class="link-btn" style="margin-top: 24px;">Log Out</button>
+    <!-- ACTION CARDS -->
+    <nav class="dashboard-grid" aria-label="Quick actions">
+      <a href="report.html" class="action-card primary reveal">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <div>
+          <h3>Report a Fault</h3>
+          <p>Spotted something broken? Report it here.</p>
+        </div>
+      </a>
+      <a href="reports.html" class="action-card reveal" style="animation-delay: 100ms;">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <div>
+          <h3>Active Reports</h3>
+          <p>Browse all reports and their status.</p>
+        </div>
+      </a>
+      <a href="my-reports.html" class="action-card reveal" style="animation-delay: 200ms;">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <div>
+          <h3>My Reports</h3>
+          <p>View and edit reports you've submitted.</p>
+        </div>
+      </a>
+    </nav>
+
+    <!-- LOGOUT -->
+    <button type="button" id="logoutBtn" class="btn btn-danger btn-block" style="max-width: 300px; margin-top: var(--space-6);">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4H16C16.5523 4 5 4.44772 5 5V21"/>
+        <path d="M9 21H15"/>
+        <path d="M9 21L5 17M9 21L13 17"/>
+      </svg>
+      <span>Log Out</span>
+    </button>
   </main>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="student-dashboard.html" class="drawer-item drawer-item-active">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="report.html" class="drawer-item drawer-item-primary">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Report a Fault</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="my-reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>My Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>About the System</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20260909e"></script>
-  <script src="js/student-dashboard.js?v=20260909e"></script>
+  <script src="js/main.js?v=20261212a"></script>
+  <script src="js/student-dashboard.js?v=20261212a"></script>
 </body>
 </html>

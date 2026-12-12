@@ -3,92 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About the UM Digos College Classroom Fault Reporter — An academic project for Information Management coursework.">
   <title>UM Digos College — Classroom Fault Reporter | About the System</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <style>
-    .about-container {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    .about-card {
-      background: var(--card-bg);
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-      margin-bottom: 20px;
-      border-top: 4px solid var(--um-maroon);
-    }
-
-    .about-card h2 {
-      color: var(--um-maroon);
-      margin-bottom: 14px;
-      font-size: 1.2rem;
-    }
-
-    .about-card p {
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 12px;
-      font-size: 0.92rem;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="index.html" class="home-btn" aria-label="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="index.html">Home</a>
-      <a href="student-login.html">Report Issue</a>
-      <a href="reports.html">Active Reports</a>
-      <a href="about.html">About the System</a>
-      <a href="login.html">Admin Login</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="index.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Home">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="index.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="student-login.html" class="drawer-item drawer-item-primary">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
+              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
+            </svg>
+            <span>Student Login / Register</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item drawer-item-active">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+          <a href="login.html" class="drawer-item drawer-item-secondary">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+            </svg>
+            <span>Admin Login</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="about-container">
-
-    <div class="about-card">
+  <!-- MAIN CONTENT -->
+  <main class="page-main about-container" role="main">
+    <header class="about-header reveal">
       <h2>About the System</h2>
-      <p>The <strong>UM Digos College — Classroom Fault Reporter</strong> is a centralized web application designed to streamline the reporting and tracking of broken or damaged facility equipment in classrooms across the University of Mindanao Digos College (UMDC).</p>
-      <p>This system allows students, faculty, and university personnel to quickly report issues—such as broken air conditioners, faulty projectors, damaged chairs, and lighting errors—so the campus maintenance team can address them promptly.</p>
-    </div>
+      <p class="lead">A centralized fault reporting platform built for UMDC students and staff.</p>
+    </header>
 
-    <div class="about-card">
-      <h2>Developer's Note & Educational Purpose</h2>
-      <p>This system was created purely as an educational project to fulfill the coursework requirements for my <strong>Information Management</strong> class.</p>
-      <p>I am incredibly proud to share that <strong>this is my very first website and fully functional web application!</strong> Building this system from scratch—from designing the frontend interface to wiring it up to a live PostgreSQL cloud database via Supabase—has been an amazing learning journey into the world of software development.</p>
-    </div>
+    <section class="about-cards">
+      <article class="about-card reveal">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <path d="M9 9H15V15H9Z"></path>
+          </svg>
+        </div>
+        <h3>About the System</h3>
+        <p>The <strong>UM Digos College — Classroom Fault Reporter</strong> is a centralized web application designed to streamline the reporting and tracking of broken or damaged facility equipment in classrooms across the University of Mindanao Digos College (UMDC).</p>
+        <p>This system allows students, faculty, and university personnel to quickly report issues—such as broken air conditioners, faulty projectors, damaged chairs, and lighting errors—so the campus maintenance team can address them promptly.</p>
+      </article>
 
-    <div class="about-card">
-      <h2>Feedback & Suggestions</h2>
-      <p>Because this is my first major development project, I am actively learning and trying to improve my coding skills. I highly welcome any feedback, bug reports, or suggestions for improvement from my professors, classmates, and users.</p>
-      <p>Your insights will help me refine this system and grow as a future IT professional.</p>
-    </div>
+      <article class="about-card reveal" style="animation-delay: 100ms;">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22S12 18 12 18"></path>
+            <path d="M19 21A7 7 0 0 1 12 15 7 7 0 0 1 5 21"></path>
+          </svg>
+        </div>
+        <h3>Developer's Note &amp; Educational Purpose</h3>
+        <p>This system was created purely as an educational project to fulfill the coursework requirements for my <strong>Information Management</strong> class.</p>
+        <p>I am incredibly proud to share that <strong>this is my very first website and fully functional web application!</strong> Building this system from scratch—from designing the frontend interface to wiring it up to a live PostgreSQL cloud database via Supabase—has been an amazing learning journey into the world of software development.</p>
+      </article>
 
-    <div class="about-card">
-      <h2>Copyright Notice & Disclaimer</h2>
-      <p>This application is <strong>NOT</strong> an official system or public service of the University of Mindanao Digos College (UMDC). It is a student prototype hosted for demonstration purposes only.</p>
-      <p>All university logos, names, insignias, and trademarks used within this project remain the exclusive intellectual property of UMDC. No copyright infringement is intended.</p>
-    </div>
+      <article class="about-card reveal" style="animation-delay: 200ms;">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22S12 18 12 18"></path>
+            <path d="M19 21A7 7 0 0 1 12 15 7 7 0 0 1 5 21"></path>
+          </svg>
+        </div>
+        <h3>Feedback &amp; Suggestions</h3>
+        <p>Because this is my first major development project, I am actively learning and trying to improve my coding skills. I highly welcome any feedback, bug reports, or suggestions for improvement from my professors, classmates, and users.</p>
+        <p>Your insights will help me refine this system and grow as a future IT professional.</p>
+      </article>
+
+      <article class="about-card reveal" style="animation-delay: 300ms;">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <path d="M9 9H15V15H9Z"></path>
+          </svg>
+        </div>
+        <h3>Copyright Notice &amp; Disclaimer</h3>
+        <p>This application is <strong>NOT</strong> an official system or public service of the University of Mindanao Digos College (UMDC). It is a student prototype hosted for demonstration purposes only.</p>
+        <p>All university logos, names, insignias, and trademarks used within this project remain the exclusive intellectual property of UMDC. No copyright infringement is intended.</p>
+      </article>
+    </section>
   </main>
 
-  <script src="js/main.js?v=20260909e"></script>
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="student-login.html" class="drawer-item drawer-item-primary">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
+          <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
+        </svg>
+        <span>Student Login / Register</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item drawer-item-active">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>About the System</span>
+      </a>
+      <a href="login.html" class="drawer-item drawer-item-secondary">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+        </svg>
+        <span>Admin Login</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js?v=20261212a"></script>
   <script>
     let typedKeys = '';
     const secretCode = 'devryan';

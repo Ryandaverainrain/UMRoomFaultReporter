@@ -3,38 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your submitted fault reports at UM Digos College — Track and manage your submissions.">
   <title>UM Digos College — Classroom Fault Reporter | My Reports</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <link rel="stylesheet" href="css/reports.css?v=20260909e">
-  <link rel="stylesheet" href="css/my-reports.css?v=20260909e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="student-dashboard.html" class="home-btn" aria-label="Dashboard">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="student-dashboard.html">Dashboard</a>
-      <a href="report.html">Report a Fault</a>
-      <a href="reports.html">Active Reports</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Back to Dashboard">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="student-dashboard.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="report.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Report a Fault</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="my-reports.html" class="drawer-item drawer-item-active">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>My Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="reports-container">
-    <h2>My Reports</h2>
-    <p>Reports you've submitted. You can edit the details if something changes.</p>
+  <!-- MAIN CONTENT -->
+  <main class="page-main reports-container" role="main">
+    <header class="reports-header">
+      <h2>My Reports</h2>
+      <p>Reports you've submitted. You can edit the details if something changes.</p>
+    </header>
 
     <div id="myReportsGrid" class="tickets-grid">
       <p class="loading-text">Loading your reports...</p>
@@ -42,35 +111,101 @@
   </main>
 
   <!-- EDIT MODAL -->
-  <div id="editModal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 480px; text-align: left;">
-      <h2>Edit Report</h2>
-      <div class="form-group">
-        <label for="editClassroomName">Room</label>
-        <input type="text" id="editClassroomName" maxlength="6">
+  <div id="editModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
+    <div class="modal-container">
+      <header class="modal-header">
+        <h2 id="edit-title" class="modal-title">Edit Report</h2>
+        <button type="button" class="modal-close" id="editCloseBtn" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <form id="editForm" novalidate>
+          <div class="form-field">
+            <label for="editClassroomName" class="form-field-label">Room <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="editClassroomName" name="editClassroomName" class="form-field-input" maxlength="6" required>
+          </div>
+          <div class="form-field">
+            <label for="editEquipmentName" class="form-field-label">Equipment <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="editEquipmentName" name="editEquipmentName" class="form-field-input" maxlength="50" required>
+          </div>
+          <div class="form-field">
+            <label for="editLocationInRoom" class="form-field-label">Exact Spot in the Room <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="editLocationInRoom" name="editLocationInRoom" class="form-field-input" maxlength="60" required>
+          </div>
+          <div class="form-field">
+            <label for="editDescription" class="form-field-label">What's Wrong <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="editDescription" name="editDescription" class="form-field-textarea" rows="3" maxlength="500" required></textarea>
+          </div>
+          <p class="field-error" id="editError" aria-live="polite"></div>
+        </form>
       </div>
-      <div class="form-group">
-        <label for="editEquipmentName">Equipment</label>
-        <input type="text" id="editEquipmentName" maxlength="50">
-      </div>
-      <div class="form-group">
-        <label for="editLocationInRoom">Exact Spot in the Room</label>
-        <input type="text" id="editLocationInRoom" maxlength="60">
-      </div>
-      <div class="form-group">
-        <label for="editDescription">What's Wrong</label>
-        <textarea id="editDescription" rows="3" maxlength="500"></textarea>
-      </div>
-      <p class="field-error" id="editError"></p>
-      <div style="display:flex; gap:10px; margin-top: 10px;">
-        <button type="button" id="editCancelBtn" class="btn btn-secondary" style="margin-top:0;">Cancel</button>
-        <button type="button" id="editSaveBtn" class="btn btn-primary" style="margin-top:0;">Save Changes</button>
-      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="editCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="editSaveBtn">Save Changes</button>
+      </footer>
     </div>
   </div>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Navigation</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="student-dashboard.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="report.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Report a Fault</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="my-reports.html" class="drawer-item drawer-item-active">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
+          <path d="M14 2V8H20"/>
+        </svg>
+        <span>My Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16V12M12 8H12.01"></path>
+        </svg>
+        <span>About the System</span>
+      </a>
+    </nav>
+  </nav>
+
+  <!-- Mobile Nav Drawer Overlay -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20260909e"></script>
-  <script src="js/my-reports.js?v=20260909e"></script>
+  <script src="js/main.js?v=20261212a"></script>
+  <script src="js/my-reports.js?v=20261212a"></script>
 </body>
 </html>

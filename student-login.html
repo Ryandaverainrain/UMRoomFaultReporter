@@ -3,204 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student login for UM Digos College Classroom Fault Reporter — Access your account to report faults.">
   <title>UM Digos College — Classroom Fault Reporter | Student Login</title>
-  <link rel="stylesheet" href="css/style.css?v=20260909e">
-  <link rel="stylesheet" href="css/report.css?v=20260909e">
-  <link rel="stylesheet" href="css/student-login.css?v=20260909e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
+  <!-- SITE HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UM Digos College</span>
+          <span class="brand-tagline">Classroom Fault Reporter</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="logo-container">
-      <a href="https://digos.umindanao.edu.ph/" target="_blank">
-        <img src="img/um-logo.png" alt="UM Logo" class="um-logo-img">
-      </a>
-      <div class="system-title">
-        <h1>UM Digos College — Classroom Fault Reporter</h1>
-      </div>
-    </div>
-    <div class="header-actions">
-      <a href="index.html" class="home-btn" aria-label="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg>
-      </a>
-      <button class="menu-btn" id="menuToggle">☰</button>
-    </div>
-    <div class="dropdown-menu" id="dropdownMenu">
-      <a href="index.html">Home</a>
-      <a href="reports.html">Active Reports</a>
-      <a href="about.html">About the System</a>
-      <a href="login.html">Admin Login</a>
-    </div>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="index.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Home">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+          </svg>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+        <div class="drawer-header">
+          <h3 class="drawer-title">Navigation</h3>
+          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="index.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="student-login.html" class="drawer-item drawer-item-primary">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
+              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
+            </svg>
+            <span>Student Login / Register</span>
+          </a>
+          <a href="reports.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
+              <path d="M14 2V8H20"/>
+            </svg>
+            <span>Active Reports</span>
+          </a>
+          <a href="about.html" class="drawer-item">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16V12M12 8H12.01"></path>
+            </svg>
+            <span>About the System</span>
+          </a>
+          <a href="login.html" class="drawer-item drawer-item-secondary">
+            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
+            </svg>
+            <span>Admin Login</span>
+          </a>
+        </nav>
+      </nav>
+    </nav>
   </header>
 
-  <main class="form-container">
-    <h2>Student Login</h2>
-    <p class="subtext">Log in to submit a fault report.</p>
+  <!-- MAIN CONTENT -->
+  <main class="page-main page-main-narrow">
+    <div class="form-container student-login-container">
+      <header class="form-header">
+        <h2>Student Login</h2>
+        <p class="subtext">Enter your Student ID to access your account.</p>
+      </header>
 
-    <!-- ============ STEP 1: FIND BY STUDENT ID ============ -->
-    <div id="stepFind">
-      <div class="form-group">
-        <label for="findStudentId">Student ID</label>
-        <input type="text" id="findStudentId" inputmode="numeric" maxlength="5" placeholder="12345" required>
-      </div>
-      <p class="field-error" id="findError"></p>
-      <button type="button" id="findBtn" class="btn btn-primary">Find My Account</button>
+      <!-- ============ STEP 1: FIND BY STUDENT ID ============ -->
+      <section class="step active" id="stepFind" aria-labelledby="stepFind-heading">
+        <h3 id="stepFind-heading" class="sr-only">Step 1: Find Your Account</h3>
+        <div class="form-field">
+          <label for="findStudentId" class="form-field-label">Student ID <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="findStudentId" name="findStudentId" class="form-field-input" inputmode="numeric" maxlength="5" placeholder="12345" required autocomplete="off" aria-describedby="findStudentId-hint">
+          <span class="form-field-hint" id="findStudentId-hint">Enter your 5-digit Student ID</span>
+        </div>
+        <p class="field-error" id="findError" aria-live="polite"></p>
+        <button type="button" id="findBtn" class="btn btn-primary btn-block">Find My Account</button>
+      </section>
+
+      <!-- Shared result banner -->
+      <div id="findResultBanner" class="status-banner" style="display:none;" role="status" aria-live="polite"></div>
+
+      <!-- ============ BRANCH A: ACCOUNT EXISTS + ACTIVATED ============ -->
+      <section class="step" id="stepLogin" aria-labelledby="stepLogin-heading" hidden>
+        <h3 id="stepLogin-heading" class="sr-only">Step 2: Login</h3>
+        <div class="info-box">
+          <p><strong>Name</strong> <span id="loginName"></span></p>
+          <p><strong>Program</strong> <span id="loginProgram"></span></p>
+          <p><strong>Email</strong> <span id="loginEmail"></span></p>
+        </div>
+
+        <div class="form-field">
+          <label for="loginPassword" class="form-field-label">Password</label>
+          <div class="password-field">
+            <input type="password" id="loginPassword" name="loginPassword" class="form-field-input" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+          </div>
+        </div>
+        <p class="field-error" id="loginError" aria-live="polite"></p>
+        <button type="button" id="loginBtn" class="btn btn-primary btn-block">Log In</button>
+        <button type="button" id="forgotPasswordLink" class="link-btn">Forgot password?</button>
+      </section>
+
+      <!-- ============ BRANCH A2: FORGOT PASSWORD (OTP RESET) ============ -->
+      <section class="step" id="stepForgotOtp" aria-labelledby="stepForgot-heading" hidden>
+        <h3 id="stepForgot-heading" class="sr-only">Reset Password</h3>
+        <p class="step-note">We'll send a 6-digit code to <strong id="forgotEmailDisplay"></strong>. Enter it below along with your new password.</p>
+        <button type="button" id="forgotSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+
+        <div id="forgotOtpFields" class="otp-sub-step" hidden>
+          <div class="form-field">
+            <label for="forgotCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="forgotCode" name="forgotCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+          </div>
+          <div class="form-field">
+            <label for="forgotNewPassword" class="form-field-label">New Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="forgotNewPassword" name="forgotNewPassword" class="form-field-input" placeholder="At least 6 characters" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="forgotNewPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="forgotConfirmPassword" class="form-field-label">Re-enter Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="forgotConfirmPassword" name="forgotConfirmPassword" class="form-field-input" placeholder="Re-enter password" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="forgotConfirmPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <p class="field-error" id="forgotError" aria-live="polite"></p>
+          <button type="button" id="forgotResetBtn" class="btn btn-primary btn-block">Verify &amp; Reset Password</button>
+        </div>
+      </section>
+
+      <!-- ============ BRANCH B: ACCOUNT EXISTS, NOT ACTIVATED ============ -->
+      <section class="step" id="stepActivate" aria-labelledby="stepActivate-heading" hidden>
+        <h3 id="stepActivate-heading" class="sr-only">Activate Account</h3>
+        <div class="info-box">
+          <p><strong>Name</strong> <span id="activateName"></span></p>
+          <p><strong>Program</strong> <span id="activateProgram"></span></p>
+          <p><strong>Email</strong> <span id="activateEmail"></span></p>
+        </div>
+        <p class="step-note">This account hasn't been activated yet. Set up a password to activate it — we'll send a 6-digit code to the email above to confirm it's you.</p>
+        <button type="button" id="activateSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+
+        <div id="activateOtpFields" class="otp-sub-step" hidden>
+          <div class="form-field">
+            <label for="activateCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="activateCode" name="activateCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+          </div>
+          <div class="form-field">
+            <label for="activatePassword" class="form-field-label">Create Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="activatePassword" name="activatePassword" class="form-field-input" placeholder="At least 6 characters" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="activatePassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="activateConfirmPassword" class="form-field-label">Re-enter Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="activateConfirmPassword" name="activateConfirmPassword" class="form-field-input" placeholder="Re-enter password" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="activateConfirmPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <p class="field-error" id="activateError" aria-live="polite"></p>
+          <button type="button" id="activateBtn" class="btn btn-primary btn-block">Verify &amp; Activate Account</button>
+        </div>
+      </section>
+
+      <!-- ============ BRANCH C: NO ACCOUNT — REGISTER ============ -->
+      <section class="step" id="stepRegister" aria-labelledby="stepRegister-heading" hidden>
+        <h3 id="stepRegister-heading" class="sr-only">Create Account</h3>
+        <p class="step-note">No account found for that Student ID. Fill in your details to create one.</p>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="regLastName" class="form-field-label">Last Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="regLastName" name="regLastName" class="form-field-input" maxlength="40" placeholder="Dela Cruz" required autocomplete="family-name">
+          </div>
+          <div class="form-field">
+            <label for="regFirstName" class="form-field-label">First Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="regFirstName" name="regFirstName" class="form-field-input" maxlength="40" placeholder="Juan" required autocomplete="given-name">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="regProgram" class="form-field-label">Year &amp; Program <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="regProgram" name="regProgram" class="form-field-input" maxlength="60" placeholder="2nd Year, BSIT" required autocomplete="off">
+        </div>
+
+        <div class="form-field">
+          <label for="regEmail" class="form-field-label">UMDC Email <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="regEmail" name="regEmail" class="form-field-input" placeholder="delacruz.juan@umindanao.edu.ph" required autocomplete="email">
+          <small class="form-field-hint">Must end in @umindanao.edu.ph</small>
+        </div>
+
+        <p class="field-error" id="registerError" aria-live="polite"></p>
+        <button type="button" id="registerSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+
+        <div id="registerOtpFields" class="otp-sub-step" hidden>
+          <div class="form-field">
+            <label for="registerCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="registerCode" name="registerCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+          </div>
+          <div class="form-field">
+            <label for="registerPassword" class="form-field-label">Create Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="registerPassword" name="registerPassword" class="form-field-input" placeholder="At least 6 characters" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="registerPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="registerConfirmPassword" class="form-field-label">Re-enter Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="registerConfirmPassword" name="registerConfirmPassword" class="form-field-input" placeholder="Re-enter password" required autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target="registerConfirmPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <p class="field-error" id="registerOtpError" aria-live="polite"></p>
+          <button type="button" id="registerCreateBtn" class="btn btn-primary btn-block">Verify &amp; Create Account</button>
+        </div>
+      </section>
+
+      <button type="button" id="startOverBtn" class="link-btn" style="display:none;">← Use a different Student ID</button>
     </div>
 
-    <!-- shared result banner, shown after "Find My Account" -->
-    <div id="findResultBanner" class="status-banner" style="display:none;"></div>
-
-    <!-- ============ BRANCH A: ACCOUNT EXISTS + ACTIVATED ============ -->
-    <div id="stepLogin" style="display:none;">
-      <div class="info-box">
-        <p><strong>Name</strong> <span id="loginName"></span></p>
-        <p><strong>Program</strong> <span id="loginProgram"></span></p>
-        <p><strong>Email</strong> <span id="loginEmail"></span></p>
-      </div>
-
-      <div class="form-group">
-        <label for="loginPassword">Password</label>
-        <div class="password-field">
-          <input type="password" id="loginPassword" placeholder="••••••••" required>
-          <button type="button" class="password-toggle-btn" data-target="loginPassword">SHOW</button>
+    <!-- EMAIL SENT MODAL -->
+    <div id="emailSentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="email-sent-title" hidden>
+      <div class="modal-container">
+        <header class="modal-header">
+          <h2 id="email-sent-title">📧 Check Your Email</h2>
+        </header>
+        <div class="modal-body">
+          <p>We just sent a 6-digit code to your <strong>@umindanao.edu.ph</strong> email — the one UMDC issued you.</p>
+          <p>Open Gmail and check your inbox. Don't see it? Check your <strong>Spam</strong> folder too — school domain emails sometimes land there.</p>
         </div>
-      </div>
-      <p class="field-error" id="loginError"></p>
-      <button type="button" id="loginBtn" class="btn btn-primary">Log In</button>
-      <button type="button" id="forgotPasswordLink" class="link-btn">Forgot password?</button>
-    </div>
-
-    <!-- ============ BRANCH A2: FORGOT PASSWORD (OTP RESET) ============ -->
-    <div id="stepForgotOtp" style="display:none;">
-      <p class="step-note">We'll send a 6-digit code to <strong id="forgotEmailDisplay"></strong>. Enter it below along with your new password.</p>
-      <button type="button" id="forgotSendCodeBtn" class="btn btn-secondary">Send Code</button>
-
-      <div id="forgotOtpFields" class="otp-sub-step" style="display:none;">
-        <div class="form-group">
-          <label for="forgotCode">Verification Code</label>
-          <input type="text" id="forgotCode" inputmode="numeric" maxlength="10" placeholder="Code from your email" required>
-        </div>
-        <div class="form-group">
-          <label for="forgotNewPassword">New Password</label>
-          <div class="password-field">
-            <input type="password" id="forgotNewPassword" placeholder="At least 6 characters" required>
-            <button type="button" class="password-toggle-btn" data-target="forgotNewPassword">SHOW</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="forgotConfirmPassword">Re-enter Password</label>
-          <div class="password-field">
-            <input type="password" id="forgotConfirmPassword" placeholder="Re-enter password" required>
-            <button type="button" class="password-toggle-btn" data-target="forgotConfirmPassword">SHOW</button>
-          </div>
-        </div>
-        <p class="field-error" id="forgotError"></p>
-        <button type="button" id="forgotResetBtn" class="btn btn-primary">Verify & Reset Password</button>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-primary btn-block" id="emailSentOkBtn">Got it</button>
+        </footer>
       </div>
     </div>
-
-    <!-- ============ BRANCH B: ACCOUNT EXISTS, NOT ACTIVATED ============ -->
-    <div id="stepActivate" style="display:none;">
-      <div class="info-box">
-        <p><strong>Name</strong> <span id="activateName"></span></p>
-        <p><strong>Program</strong> <span id="activateProgram"></span></p>
-        <p><strong>Email</strong> <span id="activateEmail"></span></p>
-      </div>
-      <p class="step-note">This account hasn't been activated yet. Set up a password to activate it — we'll send a 6-digit code to the email above to confirm it's you.</p>
-      <button type="button" id="activateSendCodeBtn" class="btn btn-secondary">Send Code</button>
-
-      <div id="activateOtpFields" class="otp-sub-step" style="display:none;">
-        <div class="form-group">
-          <label for="activateCode">Verification Code</label>
-          <input type="text" id="activateCode" inputmode="numeric" maxlength="10" placeholder="Code from your email" required>
-        </div>
-        <div class="form-group">
-          <label for="activatePassword">Create Password</label>
-          <div class="password-field">
-            <input type="password" id="activatePassword" placeholder="At least 6 characters" required>
-            <button type="button" class="password-toggle-btn" data-target="activatePassword">SHOW</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="activateConfirmPassword">Re-enter Password</label>
-          <div class="password-field">
-            <input type="password" id="activateConfirmPassword" placeholder="Re-enter password" required>
-            <button type="button" class="password-toggle-btn" data-target="activateConfirmPassword">SHOW</button>
-          </div>
-        </div>
-        <p class="field-error" id="activateError"></p>
-        <button type="button" id="activateBtn" class="btn btn-primary">Verify & Activate Account</button>
-      </div>
-    </div>
-
-    <!-- ============ BRANCH C: NO ACCOUNT — REGISTER ============ -->
-    <div id="stepRegister" style="display:none;">
-      <p class="step-note">No account found for that Student ID. Fill in your details to create one.</p>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="regLastName">Last Name</label>
-          <input type="text" id="regLastName" maxlength="40" placeholder="Dela Cruz" required>
-        </div>
-        <div class="form-group">
-          <label for="regFirstName">First Name</label>
-          <input type="text" id="regFirstName" maxlength="40" placeholder="Juan" required>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="regProgram">Year & Program</label>
-        <input type="text" id="regProgram" maxlength="60" placeholder="2nd Year, BSIT" required>
-      </div>
-
-      <div class="form-group">
-        <label for="regEmail">UMDC Email</label>
-        <input type="text" id="regEmail" placeholder="delacruz.juan@umindanao.edu.ph" required>
-        <small>Must end in @umindanao.edu.ph</small>
-      </div>
-
-      <p class="field-error" id="registerError"></p>
-      <button type="button" id="registerSendCodeBtn" class="btn btn-secondary">Send Code</button>
-
-      <div id="registerOtpFields" class="otp-sub-step" style="display:none;">
-        <div class="form-group">
-          <label for="registerCode">Verification Code</label>
-          <input type="text" id="registerCode" inputmode="numeric" maxlength="10" placeholder="Code from your email" required>
-        </div>
-        <div class="form-group">
-          <label for="registerPassword">Create Password</label>
-          <div class="password-field">
-            <input type="password" id="registerPassword" placeholder="At least 6 characters" required>
-            <button type="button" class="password-toggle-btn" data-target="registerPassword">SHOW</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="registerConfirmPassword">Re-enter Password</label>
-          <div class="password-field">
-            <input type="password" id="registerConfirmPassword" placeholder="Re-enter password" required>
-            <button type="button" class="password-toggle-btn" data-target="registerConfirmPassword">SHOW</button>
-          </div>
-        </div>
-        <p class="field-error" id="registerOtpError"></p>
-        <button type="button" id="registerCreateBtn" class="btn btn-primary">Verify & Create Account</button>
-      </div>
-    </div>
-
-    <button type="button" id="startOverBtn" class="link-btn" style="display:none;">← Use a different Student ID</button>
   </main>
 
-  <!-- CHECK YOUR EMAIL REMINDER -->
-  <div id="emailSentModal" class="modal-overlay">
-    <div class="modal-content">
-      <h2>📧 Check Your Email</h2>
-      <p>We just sent a 6-digit code to your <strong>@umindanao.edu.ph</strong> email — the one UMDC issued you.</p>
-      <p>Open Gmail and check your inbox. Don't see it? Check your <strong>Spam</strong> folder too — school domain emails sometimes land there.</p>
-      <button type="button" id="emailSentOkBtn" class="btn btn-primary">Got it</button>
-    </div>
-  </div>
-
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20260909e"></script>
-  <script src="js/student-login.js?v=20260909e"></script>
+  <script src="js/main.js?v=20261212a"></script>
+  <script src="js/student-login.js?v=20261212a"></script>
 </body>
 </html>
