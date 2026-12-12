@@ -5,7 +5,6 @@
   "installCommand": "echo 'No dependencies to install'",
   "framework": null,
   "outputDirectory": ".",
-  "public": true,
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
