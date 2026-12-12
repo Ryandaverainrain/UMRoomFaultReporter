@@ -2,404 +2,281 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Report a classroom fault at UM Digos College — Snap a photo, pin the location, submit.">
-  <title>UM Digos College — Classroom Fault Reporter | Report Issue</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7A0C1E">
+  <meta name="description" content="Submit a classroom equipment fault report with guided photo evidence at UM Digos College.">
+  
+  <title>UM Digos College — Classroom Fault Reporter | Report a Fault</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="stylesheet" href="css/style.css?v=20261212b">
   <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
-  <!-- SITE HEADER -->
+  
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+      <div class="brand-mark" aria-hidden="true">
+        <img src="img/um-logo.png" alt="" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg class="brand-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">UM Digos College</span>
+        <span class="brand-tagline">Classroom Fault Reporter</span>
+      </div>
+    </a>
+      <nav class="header-actions" aria-label="Student navigation">
+        <div class="header-nav-links">
+          <a href="student-dashboard.html" class="header-nav-link">Dashboard</a>
+          <a href="report.html" class="header-nav-link active">Report Fault</a>
+          <a href="reports.html" class="header-nav-link">Active Reports</a>
+          <a href="my-reports.html" class="header-nav-link">My Reports</a>
+          <a href="profile.html" class="header-nav-link">Profile</a>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">UM Digos College</span>
-          <span class="brand-tagline">Classroom Fault Reporter</span>
-        </div>
-      </a>
-
-      <nav class="header-actions" aria-label="Main navigation">
-        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Back to Dashboard">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-          </svg>
-          <span class="nav-label">Dashboard</span>
-        </a>
-
-        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
-          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="nav-toggle hide-desktop" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
       </nav>
-
-      <!-- Mobile Navigation Drawer -->
-      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-        <div class="drawer-header">
-          <h3 class="drawer-title">Navigation</h3>
-          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <nav class="drawer-nav">
-          <a href="student-dashboard.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-            </svg>
-            <span>Dashboard</span>
-          </a>
-          <a href="report.html" class="drawer-item drawer-item-primary">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
-              <path d="M14 2V8H20"/>
-            </svg>
-            <span>Report a Fault</span>
-          </a>
-          <a href="reports.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
-              <path d="M14 2V8H20"/>
-            </svg>
-            <span>Active Reports</span>
-          </a>
-          <a href="my-reports.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
-              <path d="M14 2V8H20"/>
-            </svg>
-            <span>My Reports</span>
-          </a>
-          <a href="about.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 16V12M12 8H12.01"></path>
-            </svg>
-            <span>About the System</span>
-          </a>
-        </nav>
-      </nav>
-    </nav>
+    </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="page-main page-main-narrow">
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Student navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Student Menu</h3>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-nav">
+      <a href="student-dashboard.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="report.html" class="drawer-item drawer-item-primary">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Report a Fault</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="my-reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>My Reports</span>
+      </a>
+      <a href="profile.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+      <div class="drawer-divider"></div>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>About the System</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-main page-main-narrow" role="main">
     <div class="form-container">
       <header class="form-header">
         <h2>Submit a Fault Report</h2>
-        <p class="subtext">Tell us what's wrong and where — we'll take it from there.</p>
+        <p class="subtext">Fill in the classroom and equipment details, then capture guided photo proof.</p>
       </header>
 
-      <!-- Session Bar -->
       <div class="session-bar" id="sessionBar" style="display:none;" role="status" aria-live="polite">
         <span id="sessionInfo"></span>
         <button type="button" id="logoutBtn" class="btn btn-tertiary btn-sm">Log Out</button>
       </div>
 
-      <!-- Cooldown Notice -->
       <div id="cooldownNotice" class="cooldown-notice" style="display:none;" role="status" aria-live="polite">
-        <p class="cooldown-title">⏳ Please wait before submitting another report</p>
-        <p class="cooldown-sub">To prevent spam, only one report is allowed every 10 minutes per account.</p>
+        <p class="cooldown-title">Please wait before submitting another report</p>
+        <p class="cooldown-sub" id="cooldownSub">To prevent spam, only one report is allowed every 10 minutes per account.</p>
         <p class="cooldown-timer" id="cooldownTimer">10:00</p>
       </div>
 
-      <!-- MAIN FORM -->
       <form id="faultForm" novalidate>
-        <!-- SECTION 1: LOCATION -->
         <section class="form-section" aria-labelledby="location-heading">
-          <h3 id="location-heading" class="form-section-title">Location</h3>
-          <p class="form-section-subtitle">Where is the fault located?</p>
+          <div class="form-section-header">
+            <h3 id="location-heading" class="form-section-title">1. Classroom &amp; Spot</h3>
+            <p class="form-section-subtitle">Identify the exact room and where inside the room the fault is located.</p>
+          </div>
 
           <div class="form-row">
             <div class="form-field">
-              <label for="building" class="form-field-label">Building <span class="required" aria-hidden="true">*</span></label>
-              <select id="building" name="building" class="form-field-select" required>
-                <option value="">Select building</option>
-                <optgroup label="Main Campus">
-                  <option value="building-a">Building A — Administration</option>
-                  <option value="building-b">Building B — Engineering</option>
-                  <option value="building-c">Building C — Sciences</option>
-                  <option value="building-d">Building D — Library</option>
-                  <option value="building-e">Building E — Student Center</option>
-                </optgroup>
-                <optgroup label="Extension Campus">
-                  <option value="ext-1">Extension Building 1</option>
-                  <option value="ext-2">Extension Building 2</option>
-                </optgroup>
-              </select>
+              <label for="classroomName" class="form-field-label">Room Code <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="classroomName" name="classroomName" class="form-field-input" maxlength="12" placeholder="e.g., B-204" required autocomplete="off">
+              <span class="form-field-hint">Building &amp; room number (e.g., B-204, A-101)</span>
             </div>
 
             <div class="form-field">
-              <label for="room" class="form-field-label">Room Number <span class="required" aria-hidden="true">*</span></label>
-              <input type="text" id="room" name="room" class="form-field-input" maxlength="6" placeholder="e.g., B-204" required autocomplete="off">
-              <span class="form-field-hint">Format: Letter-Number (e.g., B-204, A-101)</span>
+              <label for="locationInRoom" class="form-field-label">Exact Spot in Room <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="locationInRoom" name="locationInRoom" class="form-field-input" maxlength="60" placeholder="e.g., Front wall near whiteboard" required autocomplete="off">
+              <span class="form-field-hint">Help technicians spot it immediately</span>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 2: EQUIPMENT & ISSUE -->
         <section class="form-section" aria-labelledby="equipment-heading">
-          <h3 id="equipment-heading" class="form-section-title">Equipment &amp; Issue</h3>
-          <p class="form-section-subtitle">What equipment is affected and what's wrong?</p>
+          <div class="form-section-header">
+            <h3 id="equipment-heading" class="form-section-title">2. Affected Equipment &amp; Issue</h3>
+            <p class="form-section-subtitle">Select the equipment category and describe what isn't working.</p>
+          </div>
 
           <div class="form-field">
-            <label for="equipment" class="form-field-label">Equipment Type <span class="required" aria-hidden="true">*</span></label>
-            <select id="equipment" name="equipment" class="form-field-select" required>
-              <option value="">Select equipment</option>
+            <label for="equipmentSelect" class="form-field-label">Equipment Type <span class="required" aria-hidden="true">*</span></label>
+            <select id="equipmentSelect" name="equipmentSelect" class="form-field-select" required>
+              <option value="">Select equipment...</option>
               <optgroup label="Electrical &amp; AV">
-                <option value="projector">Projector</option>
-                <option value="ac">Air Conditioner</option>
-                <option value="outlet">Power Outlet</option>
-                <option value="lighting">Lighting Fixture</option>
-                <option value="speaker">Speaker System</option>
-                <option value="projector-screen">Projector Screen</option>
+                <option value="Projector">Projector</option>
+                <option value="Air Conditioner">Air Conditioner</option>
+                <option value="Power Outlet">Power Outlet</option>
+                <option value="Lighting Fixture">Lighting Fixture</option>
+                <option value="Speaker System">Speaker System</option>
+                <option value="Projector Screen">Projector Screen</option>
+                <option value="Electric Fan">Electric Fan</option>
               </optgroup>
               <optgroup label="Furniture &amp; Fixtures">
-                <option value="chair">Chair</option>
-                <option value="desk">Desk / Table</option>
-                <option value="whiteboard">Whiteboard</option>
-                <option value="door">Door / Window</option>
-                <option value="cabinet">Cabinet / Shelf</option>
+                <option value="Armchair / Chair">Armchair / Chair</option>
+                <option value="Desk / Table">Desk / Table</option>
+                <option value="Whiteboard">Whiteboard</option>
+                <option value="Door / Window">Door / Window</option>
               </optgroup>
-              <optgroup label="Plumbing">
-                <option value="faucet">Faucet / Sink</option>
-                <option value="toilet">Toilet</option>
-                <option value="drain">Floor Drain</option>
+              <optgroup label="Plumbing &amp; Facilities">
+                <option value="Faucet / Sink">Faucet / Sink</option>
+                <option value="Restroom Fixture">Restroom Fixture</option>
               </optgroup>
-              <option value="other">Other</option>
+              <option value="Other">Other (Specify below)</option>
             </select>
           </div>
 
-          <div class="form-field">
-            <label for="locationInRoom" class="form-field-label">Exact Spot in Room <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="locationInRoom" name="locationInRoom" class="form-field-input" maxlength="60" placeholder="Front wall, near the window" required autocomplete="off">
-            <span class="form-field-hint">Be specific — e.g., "Front left corner near whiteboard" or "Near entrance, 2nd row from front"</span>
+          <div class="form-field" id="customEquipmentWrap" style="display:none;">
+            <label for="equipmentName" class="form-field-label">Specify Equipment <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="equipmentName" name="equipmentName" class="form-field-input" maxlength="50" placeholder="e.g., HDMI Wall Plate" autocomplete="off">
           </div>
 
           <div class="form-field">
-            <label for="description" class="form-field-label">What's Wrong? <span class="required" aria-hidden="true">*</span></label>
-            <textarea id="description" name="description" class="form-field-textarea" rows="4" maxlength="500" placeholder="Projector won't turn on. Power light is off. Tried remote and wall switch." required></textarea>
-            <span class="form-field-char-count" id="descCount"><span id="desc-count">0</span>/500</span>
-          </div>
-        </section>
-
-        <!-- SECTION 3: PHOTO EVIDENCE (CAMERA FLOW) -->
-        <section class="form-section camera-section" aria-labelledby="camera-heading">
-          <h3 id="camera-heading" class="form-section-title">Photo Evidence</h3>
-          <p class="form-section-subtitle">Required for all reports. Stand at a reference point so maintenance can locate the fault quickly.</p>
-
-          <!-- Camera Step Indicator -->
-          <div class="stepper camera-stepper" role="navigation" aria-label="Camera flow steps">
-            <div class="stepper-item active" data-step="1">
-              <div class="stepper-circle" aria-label="Step 1: Reference Point">1</div>
-              <span class="stepper-label">Reference Point</span>
-            </div>
-            <div class="stepper-item" data-step="2">
-              <div class="stepper-circle" aria-label="Step 2: Take Photo">2</div>
-              <span class="stepper-label">Take Photo</span>
-            </div>
-            <div class="stepper-item" data-step="3">
-              <div class="stepper-circle" aria-label="Step 3: Annotate &amp; Submit">3</div>
-              <span class="stepper-label">Annotate &amp; Submit</span>
-            </div>
-          </div>
-
-          <!-- Camera Preview Area -->
-          <div class="camera-preview" id="cameraPreview" hidden aria-hidden="true">
-            <div class="camera-canvas-wrap">
-              <video id="camVideo" playsinline muted aria-hidden="true"></video>
-              <canvas id="camCanvas" hidden></canvas>
-            </div>
-            <div class="camera-overlay-info" id="refBadge" hidden>
-              <span class="reference-badge">Reference: <span id="refBadgeText">—</span></span>
-            </div>
-          </div>
-
-          <!-- Camera Steps Container -->
-          <div class="camera-steps" id="cameraSteps">
-            <!-- STEP 1: REFERENCE POINT -->
-            <div class="camera-step active" data-step="1" role="tabpanel" aria-labelledby="step1-heading">
-              <h3 id="step1-heading" class="sr-only">Step 1: Choose Reference Point</h3>
-              <p class="step-instruction">Walk to your chosen reference point first, then select it below.</p>
-              <div class="reference-options">
-                <button type="button" class="btn btn-secondary reference-btn active" data-ref="Nearest Exit/Entrance" aria-pressed="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-                  </svg>
-                  <span>Nearest Exit / Entrance</span>
-                </button>
-                <button type="button" class="btn btn-secondary reference-btn" data-ref="Whiteboard" aria-pressed="false">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                  </svg>
-                  <span>Whiteboard</span>
-                </button>
-              </div>
-              <p class="camera-stand-note" aria-live="polite">📍 Walk to that spot FIRST, then tap the button below. You'll take the photo standing right there.</p>
-              <div class="step-actions">
-                <button type="button" class="btn btn-primary btn-block" id="proceedToCamera">Proceed to Camera</button>
-              </div>
-            </div>
-
-            <!-- STEP 2: TAKE PHOTO -->
-            <div class="camera-step" data-step="2" role="tabpanel" aria-labelledby="step2-heading" hidden>
-              <h3 id="step2-heading" class="sr-only">Step 2: Take Photo</h3>
-              <div class="camera-preview" id="cameraPreview" aria-hidden="true">
-                <div class="camera-canvas-wrap">
-                  <video id="camVideo" playsinline muted aria-hidden="true"></video>
-                  <canvas id="camCanvas" hidden></canvas>
-                </div>
-                <div class="camera-overlay-info" id="refBadge" aria-live="polite">
-                  <span class="reference-badge">Reference: <span id="refBadgeText">—</span></span>
-                </div>
-              </div>
-              <div class="camera-live-controls" role="group" aria-label="Camera controls">
-                <button type="button" id="camFlashBtn" class="camera-icon-btn" aria-label="Toggle flash" aria-pressed="false">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="13 2 22 2 12 16 2 22 13 22"></polygon>
-                  </svg>
-                </button>
-                <button type="button" id="camShutterBtn" class="camera-shutter-btn" aria-label="Take photo"></button>
-                <button type="button" id="camCloseLiveBtn" class="camera-icon-btn" aria-label="Close camera">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </div>
-              <div class="step-actions">
-                <button type="button" class="btn btn-secondary" id="retakePhoto">Retake</button>
-                <button type="button" class="btn btn-primary" id="usePhoto">Use Photo</button>
-              </div>
-            </div>
-
-            <!-- STEP 3: ANNOTATE & SUBMIT -->
-            <div class="camera-step" data-step="3" role="tabpanel" aria-labelledby="step3-heading" hidden>
-              <h3 id="step3-heading" class="sr-only">Step 3: Annotate &amp; Submit</h3>
-              <p class="camera-annotate-hint">Press, drag, and release to draw up to 2 pointers marking the fault.</p>
-              <div class="camera-canvas-wrap">
-                <canvas id="camAnnotateCanvas" aria-label="Annotation canvas"></canvas>
-              </div>
-              <div class="camera-annotate-controls">
-                <button type="button" class="btn btn-secondary" id="camUndoBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 7V11M3 7L7 11M3 7H15A4 4 0 0 1 19 15V19A4 4 0 0 1 15 23H7"></path>
-                  </svg>
-                  Undo (<span id="camArrowCount">0</span>/2)
-                </button>
-                <button type="button" class="btn btn-primary" id="camSubmitBtn">Submit Report</button>
-              </div>
+            <label for="problemDescription" class="form-field-label">What's Wrong? <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="problemDescription" name="problemDescription" class="form-field-textarea" rows="4" maxlength="500" placeholder="e.g., Projector won't power on. Indicator light stays off even with wall switch on." required></textarea>
+            <div class="form-field-meta-row">
+              <span class="form-field-hint">Be concise and factual</span>
+              <span class="form-field-char-count" id="descCounter"><span id="desc-count">0</span>/500</span>
             </div>
           </div>
         </section>
 
-        <!-- CONSENT -->
-        <div class="form-field consent-group">
-          <input type="checkbox" id="consentCheck" name="consent" class="form-field-checkbox-input" required>
-          <label for="consentCheck" class="form-field-checkbox-label">I confirm this information is accurate and consent to its use for verifying and processing this report.</label>
+        <div class="consent-group">
+          <input type="checkbox" id="consentCheck" name="consent" required>
+          <label for="consentCheck">I confirm this fault report is accurate and consent to linking my student details for maintenance verification.</label>
         </div>
 
-        <!-- SUBMIT BUTTON -->
-        <button type="submit" id="submitBtn" class="btn btn-primary btn-lg btn-block" disabled>
-          <span class="btn-text">Take Photo &amp; Submit</span>
-          <span class="btn-loading" hidden>
-            <span class="btn-spinner" aria-hidden="true"></span>
-            Submitting...
-          </span>
+        <button type="button" id="submitBtn" class="btn btn-primary btn-lg btn-block" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span>Take Photo &amp; Submit</span>
         </button>
       </form>
     </div>
 
     <!-- SUCCESS MODAL -->
-    <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="success-title">
-      <div class="modal-container">
-        <header class="modal-header">
-          <h2 id="success-title" class="modal-title">Report Submitted!</h2>
-          <button type="button" class="modal-close" id="successCloseBtn" aria-label="Close">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </header>
-        <div class="modal-body">
-          <div class="success-icon" aria-hidden="true">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1A7A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12A10 10 0 1 1 2 12C2 12 2 12 2 12"></path>
-              <path d="M22 4L12 14.01L9 11"></path>
-            </svg>
-          </div>
-          <h3>Thank you!</h3>
-          <p>Your report has been sent to the maintenance team.</p>
-          <p class="report-code" id="successCode">Report Code: <span id="reportCodeValue">—</span></p>
+    <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="modal-content">
+        <div style="margin: 0 auto 12px; color: var(--color-success);" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
         </div>
-        <footer class="modal-footer">
-          <button type="button" class="btn btn-primary btn-block" id="successOkBtn">Go to Dashboard</button>
-        </footer>
+        <h2 id="successTitle">Thank you!</h2>
+        <p>Your report has been logged and sent to the campus maintenance queue.</p>
+        <p class="report-code" id="successCode" style="font-size: 1.1rem; margin: 12px 0;">Report Code: —</p>
+        <button type="button" class="btn btn-primary btn-block" id="successOkBtn">Back to Dashboard</button>
       </div>
     </div>
 
-    <!-- CAMERA FLOW OVERLAY (Legacy - kept for compatibility) -->
-    <div id="cameraOverlay" class="camera-overlay" role="dialog" aria-modal="true" aria-labelledby="camera-title" hidden>
-      <div class="camera-step active" data-step="1" role="tabpanel">
+    <!-- FULL-SCREEN GUIDED CAMERA & ANNOTATION OVERLAY -->
+    <div id="cameraOverlay" class="camera-overlay" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+      <div class="camera-topbar">
+        <span class="camera-step-pill" id="camStepPill">Step 1 of 3 · Position</span>
+        <button type="button" class="camera-close-top" id="camTopCloseBtn" aria-label="Close camera">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- STEP 1A: INSTRUCTION -->
+      <div id="camStepInstruction" class="camera-step">
         <div class="camera-step-inner">
-          <h2 id="camera-title">Before you take the photo</h2>
-          <p>Please stand near the <strong>nearest exit/entrance</strong> or the <strong>whiteboard</strong> so we can tell where the fault is relative to the room.</p>
-          <button type="button" id="camProceedBtn" class="btn btn-primary">Proceed?</button>
-          <button type="button" id="camCancelBtn1" class="link-btn" style="color:#fff;">Cancel</button>
+          <h2 id="camera-title">Before You Take the Photo</h2>
+          <p>Stand near the <strong>nearest exit/entrance</strong> or the <strong>whiteboard</strong> so maintenance can tell where the fault sits relative to the classroom.</p>
+          <button type="button" id="camProceedBtn" class="btn btn-primary btn-lg btn-block">Choose Reference Point</button>
+          <button type="button" id="camCancelBtn1" class="btn btn-tertiary btn-block" style="color: #D6CEC6;">Cancel</button>
         </div>
       </div>
 
+      <!-- STEP 1B: REFERENCE POINT -->
       <div id="camStepReference" class="camera-step" style="display:none;">
         <div class="camera-step-inner">
-          <h2>Where are you now?</h2>
-          <p>Choose your reference point:</p>
-          <div class="camera-stand-note">📍 Walk to that spot FIRST, then tap the button below. You'll take the photo standing right there.</div>
-          <button type="button" class="btn btn-secondary cam-ref-btn" data-ref="Nearest Exit/Entrance">Nearest Exit / Entrance</button>
-          <button type="button" class="btn btn-secondary cam-ref-btn" data-ref="Whiteboard">Whiteboard</button>
-          <button type="button" id="camCancelBtn2" class="link-btn" style="color:#fff;">Cancel</button>
+          <h2>Where Are You Standing?</h2>
+          <div class="camera-stand-note">Walk to your chosen landmark FIRST, then tap it below to open the camera.</div>
+          <div class="cam-ref-list">
+            <button type="button" class="cam-ref-btn" data-ref="Nearest Exit/Entrance">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              <span>Nearest Exit / Entrance</span>
+            </button>
+            <button type="button" class="cam-ref-btn" data-ref="Whiteboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>Whiteboard</span>
+            </button>
+          </div>
+          <button type="button" id="camCancelBtn2" class="btn btn-tertiary btn-block" style="color: #D6CEC6;">Cancel</button>
         </div>
       </div>
 
+      <!-- STEP 2A: LIVE CAMERA -->
       <div id="camStepLive" class="camera-step" style="display:none;">
+        <div class="cam-live-badge" id="camLiveRefBadge">Standing near: —</div>
         <video id="camVideo" autoplay playsinline muted></video>
+        <div class="cam-shutter-flash" id="camShutterFlash" aria-hidden="true"></div>
+        <input type="file" id="camFallbackFile" accept="image/*" capture="environment" style="display:none;">
         <div class="camera-live-controls">
-          <button type="button" id="camFlashBtn" class="camera-icon-btn" aria-label="Toggle flash">⚡</button>
-          <button type="button" id="camShutterBtn" class="camera-shutter-btn" aria-label="Take photo"></button>
-          <button type="button" id="camCloseLiveBtn" class="camera-icon-btn" aria-label="Close camera">✕</button>
+          <button type="button" id="camFlashBtn" class="camera-icon-btn" aria-label="Toggle flash" aria-pressed="false" style="display:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
+          <button type="button" id="camShutterBtn" class="camera-shutter-btn" aria-label="Capture photo"></button>
+          <button type="button" id="camUploadFallbackBtn" class="camera-icon-btn" aria-label="Upload photo from device" title="Upload photo instead">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+          <button type="button" id="camCloseLiveBtn" class="camera-icon-btn" aria-label="Close camera">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
 
+      <!-- STEP 2B: REVIEW PHOTO -->
       <div id="camStepReview" class="camera-step" style="display:none;">
-        <img id="camReviewImg" class="camera-review-img" alt="Captured photo">
+        <img id="camReviewImg" class="camera-review-img" alt="Captured classroom fault preview">
         <div class="camera-review-controls">
           <button type="button" id="camRetakeBtn" class="btn btn-secondary">Retake</button>
           <button type="button" id="camUsePhotoBtn" class="btn btn-primary">Use Photo</button>
         </div>
       </div>
 
+      <!-- STEP 3: ANNOTATE & SUBMIT -->
       <div id="camStepAnnotate" class="camera-step" style="display:none;">
-        <p class="camera-annotate-hint">Press, drag, and release to draw up to 2 pointers marking the fault.</p>
+        <p class="camera-annotate-hint">Drag across the photo to draw up to 2 arrows pointing at the fault.</p>
         <div class="camera-canvas-wrap">
-          <canvas id="camAnnotateCanvas"></canvas>
+          <canvas id="camAnnotateCanvas" aria-label="Fault photo annotation canvas"></canvas>
         </div>
         <div class="camera-annotate-controls">
           <button type="button" id="camUndoBtn" class="btn btn-secondary">Undo (<span id="camArrowCount">0</span>/2)</button>
@@ -407,26 +284,25 @@
         </div>
       </div>
     </div>
+  </main>
 
-    <!-- EMAIL SENT MODAL (for login flow compatibility) -->
-    <div id="emailSentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="email-sent-title" hidden>
-      <div class="modal-container">
-        <header class="modal-header">
-          <h2 id="email-sent-title">📧 Check Your Email</h2>
-        </header>
-        <div class="modal-body">
-          <p>We just sent a 6-digit code to your <strong>@umindanao.edu.ph</strong> email — the one UMDC issued you.</p>
-          <p>Open Gmail and check your inbox. Don't see it? Check your <strong>Spam</strong> folder too — school domain emails sometimes land there.</p>
-        </div>
-        <footer class="modal-footer">
-          <button type="button" class="btn btn-primary btn-block" id="emailSentOkBtn">Got it</button>
-        </footer>
+  
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>UM Digos College — Classroom Fault Reporter</span>
       </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="footer-link">UMDC Website</a>
+        <a href="about.html" class="footer-link">About This System</a>
+        <a href="student-login.html" class="footer-link">Student Portal</a>
+        <a href="login.html" class="footer-link">Admin Portal</a>
+      </nav>
+      <p class="footer-copyright">&copy; 2026 UM Digos College Classroom Fault Reporter. Information Management academic project.</p>
     </div>
-
-  <!-- SCRIPTS -->
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20261212a"></script>
-  <script src="js/report.js?v=20261212a"></script>
+  <script src="js/main.js?v=20261212b"></script>
+  <script src="js/report.js?v=20261212b"></script>
 </body>
 </html>

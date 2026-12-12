@@ -2,117 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Student login for UM Digos College Classroom Fault Reporter — Access your account to report faults.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7A0C1E">
+  <meta name="description" content="Student login and account activation for UM Digos College Classroom Fault Reporter.">
+  
   <title>UM Digos College — Classroom Fault Reporter | Student Login</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="stylesheet" href="css/style.css?v=20261212b">
   <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
-  <!-- SITE HEADER -->
+  
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">UM Digos College</span>
-          <span class="brand-tagline">Classroom Fault Reporter</span>
-        </div>
-      </a>
-
+      <div class="brand-mark" aria-hidden="true">
+        <img src="img/um-logo.png" alt="" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg class="brand-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">UM Digos College</span>
+        <span class="brand-tagline">Classroom Fault Reporter</span>
+      </div>
+    </a>
       <nav class="header-actions" aria-label="Main navigation">
-        <a href="index.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Home">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-          </svg>
-          <span class="nav-label">Home</span>
-        </a>
-
-        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
-          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="header-nav-links">
+          <a href="index.html" class="header-nav-link">Home</a>
+          <a href="reports.html" class="header-nav-link">Active Reports</a>
+          <a href="about.html" class="header-nav-link">About</a>
+          <a href="student-login.html" class="header-nav-link active">Student Portal</a>
+        </div>
+        <button type="button" class="nav-toggle hide-desktop" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open navigation menu">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
       </nav>
-
-      <!-- Mobile Navigation Drawer -->
-      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-        <div class="drawer-header">
-          <h3 class="drawer-title">Navigation</h3>
-          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <nav class="drawer-nav">
-          <a href="index.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-            </svg>
-            <span>Home</span>
-          </a>
-          <a href="student-login.html" class="drawer-item drawer-item-primary">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"/>
-              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/>
-            </svg>
-            <span>Student Login / Register</span>
-          </a>
-          <a href="reports.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
-              <path d="M14 2V8H20"/>
-            </svg>
-            <span>Active Reports</span>
-          </a>
-          <a href="about.html" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 16V12M12 8H12.01"></path>
-            </svg>
-            <span>About the System</span>
-          </a>
-          <a href="login.html" class="drawer-item drawer-item-secondary">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7C7 5.89543 7.89543 5 9 5H15C16.1046 5 17 5.89543 17 7V11"></path>
-            </svg>
-            <span>Admin Login</span>
-          </a>
-        </nav>
-      </nav>
-    </nav>
+    </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="page-main page-main-narrow">
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Menu</h3>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-nav">
+      <a href="index.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="student-login.html" class="drawer-item drawer-item-primary">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Student Login / Register</span>
+      </a>
+      <a href="reports.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Active Reports</span>
+      </a>
+      <a href="about.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>About the System</span>
+      </a>
+      <div class="drawer-divider"></div>
+      <a href="login.html" class="drawer-item">
+        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Admin Login</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-main page-main-narrow" role="main">
     <div class="form-container student-login-container">
       <header class="form-header">
-        <h2>Student Login</h2>
-        <p class="subtext">Enter your Student ID to access your account.</p>
+        <h2>Student Portal</h2>
+        <p class="subtext">Enter your 5-digit Student ID to sign in, activate your account, or register.</p>
       </header>
 
-      <!-- ============ STEP 1: FIND BY STUDENT ID ============ -->
-      <section class="step active" id="stepFind" aria-labelledby="stepFind-heading">
+      <!-- STEP 1: FIND BY STUDENT ID -->
+      <section class="step" id="stepFind" aria-labelledby="stepFind-heading">
         <h3 id="stepFind-heading" class="sr-only">Step 1: Find Your Account</h3>
         <div class="form-field">
           <label for="findStudentId" class="form-field-label">Student ID <span class="required" aria-hidden="true">*</span></label>
-          <input type="text" id="findStudentId" name="findStudentId" class="form-field-input" inputmode="numeric" maxlength="5" placeholder="12345" required autocomplete="off" aria-describedby="findStudentId-hint">
-          <span class="form-field-hint" id="findStudentId-hint">Enter your 5-digit Student ID</span>
+          <input type="text" id="findStudentId" name="findStudentId" class="form-field-input" inputmode="numeric" maxlength="5" placeholder="e.g., 12345" required autocomplete="off" aria-describedby="findStudentId-hint">
+          <span class="form-field-hint" id="findStudentId-hint">Enter your 5-digit UMDC Student ID</span>
         </div>
         <p class="field-error" id="findError" aria-live="polite"></p>
         <button type="button" id="findBtn" class="btn btn-primary btn-block">Find My Account</button>
@@ -121,19 +105,19 @@
       <!-- Shared result banner -->
       <div id="findResultBanner" class="status-banner" style="display:none;" role="status" aria-live="polite"></div>
 
-      <!-- ============ BRANCH A: ACCOUNT EXISTS + ACTIVATED ============ -->
-      <section class="step" id="stepLogin" aria-labelledby="stepLogin-heading" hidden>
+      <!-- BRANCH A: ACCOUNT EXISTS + ACTIVATED -->
+      <section class="step" id="stepLogin" aria-labelledby="stepLogin-heading" style="display:none;" hidden>
         <h3 id="stepLogin-heading" class="sr-only">Step 2: Login</h3>
         <div class="info-box">
-          <p><strong>Name</strong> <span id="loginName"></span></p>
-          <p><strong>Program</strong> <span id="loginProgram"></span></p>
-          <p><strong>Email</strong> <span id="loginEmail"></span></p>
+          <p><strong>Name:</strong> <span id="loginName"></span></p>
+          <p><strong>Program:</strong> <span id="loginProgram"></span></p>
+          <p><strong>Email:</strong> <span id="loginEmail"></span></p>
         </div>
 
         <div class="form-field">
           <label for="loginPassword" class="form-field-label">Password</label>
           <div class="password-field">
-            <input type="password" id="loginPassword" name="loginPassword" class="form-field-input" placeholder="••••••••" required autocomplete="current-password">
+            <input type="password" id="loginPassword" name="loginPassword" class="form-field-input" placeholder="Enter your password" required autocomplete="current-password">
             <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
           </div>
         </div>
@@ -142,16 +126,16 @@
         <button type="button" id="forgotPasswordLink" class="link-btn">Forgot password?</button>
       </section>
 
-      <!-- ============ BRANCH A2: FORGOT PASSWORD (OTP RESET) ============ -->
-      <section class="step" id="stepForgotOtp" aria-labelledby="stepForgot-heading" hidden>
+      <!-- BRANCH A2: FORGOT PASSWORD (OTP RESET) -->
+      <section class="step" id="stepForgotOtp" aria-labelledby="stepForgot-heading" style="display:none;" hidden>
         <h3 id="stepForgot-heading" class="sr-only">Reset Password</h3>
-        <p class="step-note">We'll send a 6-digit code to <strong id="forgotEmailDisplay"></strong>. Enter it below along with your new password.</p>
-        <button type="button" id="forgotSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+        <p class="step-note">We'll send a verification code to <strong id="forgotEmailDisplay"></strong>. Enter it below along with your new password.</p>
+        <button type="button" id="forgotSendCodeBtn" class="btn btn-secondary btn-block">Send Verification Code</button>
 
-        <div id="forgotOtpFields" class="otp-sub-step" hidden>
+        <div id="forgotOtpFields" class="otp-sub-step" style="display:none;" hidden>
           <div class="form-field">
             <label for="forgotCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="forgotCode" name="forgotCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+            <input type="text" id="forgotCode" name="forgotCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Enter code from email" required autocomplete="one-time-code">
           </div>
           <div class="form-field">
             <label for="forgotNewPassword" class="form-field-label">New Password <span class="required" aria-hidden="true">*</span></label>
@@ -163,7 +147,7 @@
           <div class="form-field">
             <label for="forgotConfirmPassword" class="form-field-label">Re-enter Password <span class="required" aria-hidden="true">*</span></label>
             <div class="password-field">
-              <input type="password" id="forgotConfirmPassword" name="forgotConfirmPassword" class="form-field-input" placeholder="Re-enter password" required autocomplete="new-password">
+              <input type="password" id="forgotConfirmPassword" name="forgotConfirmPassword" class="form-field-input" placeholder="Re-enter new password" required autocomplete="new-password">
               <button type="button" class="password-toggle-btn" data-target="forgotConfirmPassword" aria-label="Show password" aria-pressed="false">SHOW</button>
             </div>
           </div>
@@ -172,21 +156,21 @@
         </div>
       </section>
 
-      <!-- ============ BRANCH B: ACCOUNT EXISTS, NOT ACTIVATED ============ -->
-      <section class="step" id="stepActivate" aria-labelledby="stepActivate-heading" hidden>
+      <!-- BRANCH B: ACCOUNT EXISTS, NOT ACTIVATED -->
+      <section class="step" id="stepActivate" aria-labelledby="stepActivate-heading" style="display:none;" hidden>
         <h3 id="stepActivate-heading" class="sr-only">Activate Account</h3>
         <div class="info-box">
-          <p><strong>Name</strong> <span id="activateName"></span></p>
-          <p><strong>Program</strong> <span id="activateProgram"></span></p>
-          <p><strong>Email</strong> <span id="activateEmail"></span></p>
+          <p><strong>Name:</strong> <span id="activateName"></span></p>
+          <p><strong>Program:</strong> <span id="activateProgram"></span></p>
+          <p><strong>Email:</strong> <span id="activateEmail"></span></p>
         </div>
-        <p class="step-note">This account hasn't been activated yet. Set up a password to activate it — we'll send a 6-digit code to the email above to confirm it's you.</p>
-        <button type="button" id="activateSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+        <p class="step-note">Your student record is pre-loaded. Send a verification code to your school email above to set a password and activate your account.</p>
+        <button type="button" id="activateSendCodeBtn" class="btn btn-secondary btn-block">Send Activation Code</button>
 
-        <div id="activateOtpFields" class="otp-sub-step" hidden>
+        <div id="activateOtpFields" class="otp-sub-step" style="display:none;" hidden>
           <div class="form-field">
             <label for="activateCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="activateCode" name="activateCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+            <input type="text" id="activateCode" name="activateCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Enter code from email" required autocomplete="one-time-code">
           </div>
           <div class="form-field">
             <label for="activatePassword" class="form-field-label">Create Password <span class="required" aria-hidden="true">*</span></label>
@@ -207,10 +191,10 @@
         </div>
       </section>
 
-      <!-- ============ BRANCH C: NO ACCOUNT — REGISTER ============ -->
-      <section class="step" id="stepRegister" aria-labelledby="stepRegister-heading" hidden>
+      <!-- BRANCH C: NO ACCOUNT — REGISTER -->
+      <section class="step" id="stepRegister" aria-labelledby="stepRegister-heading" style="display:none;" hidden>
         <h3 id="stepRegister-heading" class="sr-only">Create Account</h3>
-        <p class="step-note">No account found for that Student ID. Fill in your details to create one.</p>
+        <p class="step-note">No account found for that Student ID. Fill in your details below to register.</p>
 
         <div class="form-row">
           <div class="form-field">
@@ -225,22 +209,22 @@
 
         <div class="form-field">
           <label for="regProgram" class="form-field-label">Year &amp; Program <span class="required" aria-hidden="true">*</span></label>
-          <input type="text" id="regProgram" name="regProgram" class="form-field-input" maxlength="60" placeholder="2nd Year, BSIT" required autocomplete="off">
+          <input type="text" id="regProgram" name="regProgram" class="form-field-input" maxlength="60" placeholder="e.g., 2nd Year, BSIT" required autocomplete="off">
         </div>
 
         <div class="form-field">
           <label for="regEmail" class="form-field-label">UMDC Email <span class="required" aria-hidden="true">*</span></label>
           <input type="email" id="regEmail" name="regEmail" class="form-field-input" placeholder="delacruz.juan@umindanao.edu.ph" required autocomplete="email">
-          <small class="form-field-hint">Must end in @umindanao.edu.ph</small>
+          <span class="form-field-hint">Must match lastname.firstname@umindanao.edu.ph</span>
         </div>
 
         <p class="field-error" id="registerError" aria-live="polite"></p>
-        <button type="button" id="registerSendCodeBtn" class="btn btn-secondary btn-block">Send Code</button>
+        <button type="button" id="registerSendCodeBtn" class="btn btn-secondary btn-block">Send Verification Code</button>
 
-        <div id="registerOtpFields" class="otp-sub-step" hidden>
+        <div id="registerOtpFields" class="otp-sub-step" style="display:none;" hidden>
           <div class="form-field">
             <label for="registerCode" class="form-field-label">Verification Code <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="registerCode" name="registerCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Code from your email" required autocomplete="one-time-code">
+            <input type="text" id="registerCode" name="registerCode" class="form-field-input" inputmode="numeric" maxlength="10" placeholder="Enter code from email" required autocomplete="one-time-code">
           </div>
           <div class="form-field">
             <label for="registerPassword" class="form-field-label">Create Password <span class="required" aria-hidden="true">*</span></label>
@@ -261,29 +245,46 @@
         </div>
       </section>
 
-      <button type="button" id="startOverBtn" class="link-btn" style="display:none;">← Use a different Student ID</button>
+      <button type="button" id="startOverBtn" class="link-btn" style="display:none; margin-top: 14px;">&larr; Use a different Student ID</button>
     </div>
 
     <!-- EMAIL SENT MODAL -->
-    <div id="emailSentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="email-sent-title" hidden>
+    <div id="emailSentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="email-sent-title">
       <div class="modal-container">
         <header class="modal-header">
-          <h2 id="email-sent-title">📧 Check Your Email</h2>
+          <h2 id="email-sent-title" class="modal-title">Check Your UMDC Email</h2>
+          <button type="button" class="modal-close" id="emailSentCloseBtn" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </header>
         <div class="modal-body">
-          <p>We just sent a 6-digit code to your <strong>@umindanao.edu.ph</strong> email — the one UMDC issued you.</p>
-          <p>Open Gmail and check your inbox. Don't see it? Check your <strong>Spam</strong> folder too — school domain emails sometimes land there.</p>
+          <p>We sent a verification code to your <strong>@umindanao.edu.ph</strong> inbox.</p>
+          <p>If you don't see it within a minute, check your <strong>Spam</strong> or <strong>Promotions</strong> folder.</p>
         </div>
         <footer class="modal-footer">
-          <button type="button" class="btn btn-primary btn-block" id="emailSentOkBtn">Got it</button>
+          <button type="button" class="btn btn-primary btn-block" id="emailSentOkBtn">Got It</button>
         </footer>
       </div>
     </div>
   </main>
 
-  <!-- SCRIPTS -->
+  
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>UM Digos College — Classroom Fault Reporter</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="footer-link">UMDC Website</a>
+        <a href="about.html" class="footer-link">About This System</a>
+        <a href="student-login.html" class="footer-link">Student Portal</a>
+        <a href="login.html" class="footer-link">Admin Portal</a>
+      </nav>
+      <p class="footer-copyright">&copy; 2026 UM Digos College Classroom Fault Reporter. Information Management academic project.</p>
+    </div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20261212a"></script>
-  <script src="js/student-login.js?v=20261212a"></script>
+  <script src="js/main.js?v=20261212b"></script>
+  <script src="js/student-login.js?v=20261212b"></script>
 </body>
 </html>

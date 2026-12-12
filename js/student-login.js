@@ -4,43 +4,55 @@ const SUPABASE_ANON_KEY = 'sb_publishable_VgqXILKX-W4SLAsojQWNGw_ngHksJCU';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let currentStudent = null;      // the roster row returned by "Find" (null if none exists yet)
-let pendingStudentId = "";      // the ID typed in step 1, kept around for self-registration
-let verifiedResetEmail = null;  // tracks if the OTP was already verified so users don't have to re-enter a new code
+let currentStudent = null;
+let pendingStudentId = "";
+let verifiedResetEmail = null;
 
 const STEPS = ["stepFind", "stepLogin", "stepForgotOtp", "stepActivate", "stepRegister"];
 
 function showStep(id) {
-  STEPS.forEach(s => document.getElementById(s).style.display = (s === id ? "block" : "none"));
-  document.getElementById("startOverBtn").style.display = (id === "stepFind") ? "none" : "inline-block";
+  STEPS.forEach(s => {
+    const el = document.getElementById(s);
+    if (!el) return;
+    el.hidden = (s !== id);
+    el.style.display = (s === id) ? "flex" : "none";
+  });
+  const startOver = document.getElementById("startOverBtn");
+  if (startOver) {
+    startOver.style.display = (id === "stepFind") ? "none" : "inline-block";
+  }
 }
 
 function showError(elId, message) {
   const el = document.getElementById(elId);
+  if (!el) return;
   el.textContent = message;
   el.classList.add("visible");
 }
 
 function clearError(elId) {
   const el = document.getElementById(elId);
+  if (!el) return;
   el.textContent = "";
   el.classList.remove("visible");
 }
 
 function showBanner(type, message) {
   const banner = document.getElementById("findResultBanner");
-  const icon = type === "success" ? "✓" : "✕";
+  if (!banner) return;
+  const icon = type === "success" ? "✓" : "!";
   banner.className = `status-banner ${type}`;
-  banner.innerHTML = `<span class="status-banner-icon">${icon}</span> ${message}`;
+  banner.innerHTML = `<span class="status-banner-icon" aria-hidden="true">${icon}</span><span>${UMRFR.escapeHtml(message)}</span>`;
   banner.style.display = "flex";
 }
 
 function hideBanner() {
-  document.getElementById("findResultBanner").style.display = "none";
+  const banner = document.getElementById("findResultBanner");
+  if (banner) banner.style.display = "none";
 }
 
 function showEmailSentModal() {
-  document.getElementById("emailSentModal").style.display = "flex";
+  UMRFR.openModal("emailSentModal");
 }
 
 function formatPasswordError(err) {
@@ -54,7 +66,6 @@ function formatPasswordError(err) {
   return "That code is invalid or has expired. Try sending a new one.";
 }
 
-// --- Shared OTP helpers (this is the core mechanic — see database_accounts_setup.sql notes) ---
 async function sendOtp(email, shouldCreateUser) {
   verifiedResetEmail = null;
   return await supabaseClient.auth.signInWithOtp({
@@ -65,7 +76,6 @@ async function sendOtp(email, shouldCreateUser) {
 
 async function verifyOtpAndSetPassword(email, code, password) {
   let data = null;
-  // Only verify the OTP if it hasn't already succeeded for this email
   if (verifiedResetEmail !== email) {
     const res = await supabaseClient.auth.verifyOtp({ email, token: code, type: "email" });
     if (res.error) throw res.error;
@@ -80,11 +90,6 @@ async function verifyOtpAndSetPassword(email, code, password) {
   return data;
 }
 
-// --- Name ↔ email consistency check ---
-// UMDC emails follow lastname.firstname@umindanao.edu.ph (spaces removed,
-// lowercase). This confirms the typed name actually matches the typed
-// school email, so someone can't register with a fake/mismatched name —
-// they also can't change the domain itself, since that part is fixed.
 function namesMatchEmail(lastName, firstName, email) {
   const cleanPart = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
   const expectedLocal = `${cleanPart(lastName)}.${cleanPart(firstName)}`;
@@ -93,8 +98,6 @@ function namesMatchEmail(lastName, firstName, email) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-
-  // If already logged in, skip straight to the report form
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) {
     window.location.href = "student-dashboard.html";
@@ -105,48 +108,80 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll(".password-toggle-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
       const isHidden = input.type === "password";
       input.type = isHidden ? "text" : "password";
       btn.textContent = isHidden ? "HIDE" : "SHOW";
+      btn.setAttribute("aria-pressed", String(isHidden));
+      btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
     });
   });
 
-  document.getElementById("emailSentOkBtn").addEventListener("click", () => {
-    document.getElementById("emailSentModal").style.display = "none";
-  });
+  const emailOkBtn = document.getElementById("emailSentOkBtn");
+  if (emailOkBtn) {
+    emailOkBtn.addEventListener("click", () => UMRFR.closeModal("emailSentModal"));
+  }
+  const emailCloseBtn = document.getElementById("emailSentCloseBtn");
+  if (emailCloseBtn) {
+    emailCloseBtn.addEventListener("click", () => UMRFR.closeModal("emailSentModal"));
+  }
 
   // Numeric-only filters
-  document.getElementById("findStudentId").addEventListener("input", (e) => {
+  const findInput = document.getElementById("findStudentId");
+  findInput.addEventListener("input", (e) => {
     e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 5);
   });
-  ["forgotCode", "activateCode", "registerCode"].forEach(id => {
-    document.getElementById(id).addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
+  findInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      document.getElementById("findBtn").click();
+    }
+  });
+
+  const loginPwInput = document.getElementById("loginPassword");
+  if (loginPwInput) {
+    loginPwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("loginBtn").click();
+      }
     });
+  }
+
+  ["forgotCode", "activateCode", "registerCode"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
+      });
+    }
   });
 
   document.getElementById("startOverBtn").addEventListener("click", () => {
     currentStudent = null;
     pendingStudentId = "";
     verifiedResetEmail = null;
-    document.getElementById("findStudentId").value = "";
+    findInput.value = "";
     clearError("findError");
     hideBanner();
     showStep("stepFind");
+    findInput.focus();
   });
 
-  // ---------------- STEP 1: FIND ----------------
+  // STEP 1: FIND
   document.getElementById("findBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("findError");
-    const studentId = document.getElementById("findStudentId").value.trim();
+    const studentId = findInput.value.trim();
 
     if (studentId.length === 0) {
       showError("findError", "Please enter your Student ID.");
+      findInput.focus();
       return;
     }
 
     pendingStudentId = studentId;
-    UMRFR.setButtonLoading(e.target, true, "Searching...");
+    UMRFR.setButtonLoading(btn, true, "Searching...");
 
     try {
       const { data, error } = await supabaseClient
@@ -158,7 +193,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (error) throw error;
 
       if (!data) {
-        // Branch C: no account at all
         currentStudent = null;
         clearError("registerError");
         showBanner("error", "Account not found. Fill in your details below to create one.");
@@ -166,7 +200,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("regFirstName").value = "";
         document.getElementById("regProgram").value = "";
         document.getElementById("regEmail").value = "";
-        document.getElementById("registerOtpFields").style.display = "none";
+        const regOtp = document.getElementById("registerOtpFields");
+        regOtp.hidden = true;
+        regOtp.style.display = "none";
         showStep("stepRegister");
         return;
       }
@@ -175,7 +211,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       const fullName = `${data.first_name} ${data.last_name}`;
 
       if (data.user_id) {
-        // Branch A: exists and activated
         showBanner("success", "Account found! Enter your password to log in.");
         document.getElementById("loginName").textContent = fullName;
         document.getElementById("loginProgram").textContent = data.year_program;
@@ -183,13 +218,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("loginPassword").value = "";
         clearError("loginError");
         showStep("stepLogin");
+        setTimeout(() => document.getElementById("loginPassword").focus(), 40);
       } else {
-        // Branch B: exists but no password yet (pre-loaded roster)
         showBanner("success", "Account found! Set up a password to activate it.");
         document.getElementById("activateName").textContent = fullName;
         document.getElementById("activateProgram").textContent = data.year_program;
         document.getElementById("activateEmail").textContent = data.umdc_email;
-        document.getElementById("activateOtpFields").style.display = "none";
+        const actOtp = document.getElementById("activateOtpFields");
+        actOtp.hidden = true;
+        actOtp.style.display = "none";
         clearError("activateError");
         showStep("stepActivate");
         UMRFR.checkExistingCooldown(document.getElementById("activateSendCodeBtn"), "activate_" + data.umdc_email);
@@ -198,12 +235,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error(err);
       showError("findError", "Something went wrong looking that up. Please try again.");
     } finally {
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
-  // ---------------- BRANCH A: LOG IN ----------------
+  // BRANCH A: LOG IN
   document.getElementById("loginBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("loginError");
     const password = document.getElementById("loginPassword").value;
 
@@ -212,7 +250,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    UMRFR.setButtonLoading(e.target, true, "Logging in...");
+    UMRFR.setButtonLoading(btn, true, "Logging in...");
     try {
       const { error } = await supabaseClient.auth.signInWithPassword({
         email: currentStudent.umdc_email,
@@ -223,38 +261,44 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.error(err);
       showError("loginError", "Incorrect password. Please try again.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
   document.getElementById("forgotPasswordLink").addEventListener("click", () => {
     verifiedResetEmail = null;
     document.getElementById("forgotEmailDisplay").textContent = currentStudent.umdc_email;
-    document.getElementById("forgotOtpFields").style.display = "none";
+    const forgotOtp = document.getElementById("forgotOtpFields");
+    forgotOtp.hidden = true;
+    forgotOtp.style.display = "none";
     clearError("forgotError");
     showStep("stepForgotOtp");
     UMRFR.checkExistingCooldown(document.getElementById("forgotSendCodeBtn"), "forgot_" + currentStudent.umdc_email);
   });
 
-  // ---------------- BRANCH A2: FORGOT PASSWORD ----------------
+  // BRANCH A2: FORGOT PASSWORD
   document.getElementById("forgotSendCodeBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("forgotError");
-    UMRFR.setButtonLoading(e.target, true, "Sending...");
+    UMRFR.setButtonLoading(btn, true, "Sending...");
     try {
       const { error } = await sendOtp(currentStudent.umdc_email, false);
       if (error) throw error;
-      document.getElementById("forgotOtpFields").style.display = "block";
-      UMRFR.setButtonLoading(e.target, false);
-      UMRFR.startSendCooldown(e.target, "forgot_" + currentStudent.umdc_email);
+      const forgotOtp = document.getElementById("forgotOtpFields");
+      forgotOtp.hidden = false;
+      forgotOtp.style.display = "flex";
+      UMRFR.setButtonLoading(btn, false);
+      UMRFR.startSendCooldown(btn, "forgot_" + currentStudent.umdc_email);
       showEmailSentModal();
     } catch (err) {
       console.error(err);
       showError("forgotError", "Couldn't send the code. Please try again in a moment.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
   document.getElementById("forgotResetBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("forgotError");
     const code = document.getElementById("forgotCode").value.trim();
     const pw = document.getElementById("forgotNewPassword").value;
@@ -264,36 +308,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (pw.length < 6) { showError("forgotError", "Password must be at least 6 characters."); return; }
     if (pw !== confirmPw) { showError("forgotError", "Passwords don't match."); return; }
 
-    UMRFR.setButtonLoading(e.target, true, "Verifying...");
+    UMRFR.setButtonLoading(btn, true, "Verifying...");
     try {
       await verifyOtpAndSetPassword(currentStudent.umdc_email, code, pw);
       window.location.href = "student-dashboard.html";
     } catch (err) {
       console.error(err);
       showError("forgotError", formatPasswordError(err));
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
-  // ---------------- BRANCH B: ACTIVATE EXISTING ROSTER ROW ----------------
+  // BRANCH B: ACTIVATE EXISTING ROSTER ROW
   document.getElementById("activateSendCodeBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("activateError");
-    UMRFR.setButtonLoading(e.target, true, "Sending...");
+    UMRFR.setButtonLoading(btn, true, "Sending...");
     try {
       const { error } = await sendOtp(currentStudent.umdc_email, true);
       if (error) throw error;
-      document.getElementById("activateOtpFields").style.display = "block";
-      UMRFR.setButtonLoading(e.target, false);
-      UMRFR.startSendCooldown(e.target, "activate_" + currentStudent.umdc_email);
+      const actOtp = document.getElementById("activateOtpFields");
+      actOtp.hidden = false;
+      actOtp.style.display = "flex";
+      UMRFR.setButtonLoading(btn, false);
+      UMRFR.startSendCooldown(btn, "activate_" + currentStudent.umdc_email);
       showEmailSentModal();
     } catch (err) {
       console.error(err);
       showError("activateError", "Couldn't send the code. Please try again in a moment.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
   document.getElementById("activateBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("activateError");
     const code = document.getElementById("activateCode").value.trim();
     const pw = document.getElementById("activatePassword").value;
@@ -303,7 +351,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (pw.length < 6) { showError("activateError", "Password must be at least 6 characters."); return; }
     if (pw !== confirmPw) { showError("activateError", "Passwords don't match."); return; }
 
-    UMRFR.setButtonLoading(e.target, true, "Verifying...");
+    UMRFR.setButtonLoading(btn, true, "Verifying...");
     try {
       const authData = await verifyOtpAndSetPassword(currentStudent.umdc_email, code, pw);
       const userId = authData.user.id;
@@ -318,12 +366,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.error(err);
       showError("activateError", "That code is invalid or has expired. Try sending a new one.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
-  // ---------------- BRANCH C: SELF-REGISTER ----------------
+  // BRANCH C: SELF-REGISTER
   document.getElementById("registerSendCodeBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("registerError");
     const lastName = document.getElementById("regLastName").value.trim();
     const firstName = document.getElementById("regFirstName").value.trim();
@@ -339,27 +388,33 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     if (!namesMatchEmail(lastName, firstName, email)) {
-      showError("registerError",
-        `That email doesn't match your name. It should be lastname.firstname@umindanao.edu.ph — e.g. for ${firstName} ${lastName}, that'd be ${lastName.toLowerCase().replace(/[^a-z]/g, "")}.${firstName.toLowerCase().replace(/[^a-z]/g, "")}@umindanao.edu.ph`);
+      const clean = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
+      showError(
+        "registerError",
+        `That email doesn't match your name. Expected format: ${clean(lastName)}.${clean(firstName)}@umindanao.edu.ph`
+      );
       return;
     }
 
-    UMRFR.setButtonLoading(e.target, true, "Sending...");
+    UMRFR.setButtonLoading(btn, true, "Sending...");
     try {
       const { error } = await sendOtp(email, true);
       if (error) throw error;
-      document.getElementById("registerOtpFields").style.display = "block";
-      UMRFR.setButtonLoading(e.target, false);
-      UMRFR.startSendCooldown(e.target, "register_" + email);
+      const regOtp = document.getElementById("registerOtpFields");
+      regOtp.hidden = false;
+      regOtp.style.display = "flex";
+      UMRFR.setButtonLoading(btn, false);
+      UMRFR.startSendCooldown(btn, "register_" + email);
       showEmailSentModal();
     } catch (err) {
       console.error(err);
       showError("registerError", "Couldn't send the code. Please try again in a moment.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 
   document.getElementById("registerCreateBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     clearError("registerOtpError");
     const code = document.getElementById("registerCode").value.trim();
     const pw = document.getElementById("registerPassword").value;
@@ -370,7 +425,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (pw.length < 6) { showError("registerOtpError", "Password must be at least 6 characters."); return; }
     if (pw !== confirmPw) { showError("registerOtpError", "Passwords don't match."); return; }
 
-    UMRFR.setButtonLoading(e.target, true, "Creating account...");
+    UMRFR.setButtonLoading(btn, true, "Creating account...");
     try {
       const authData = await verifyOtpAndSetPassword(email, code, pw);
       const userId = authData.user.id;
@@ -391,7 +446,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.error(err);
       showError("registerOtpError", "That code is invalid or has expired. Try sending a new one.");
-      UMRFR.setButtonLoading(e.target, false);
+      UMRFR.setButtonLoading(btn, false);
     }
   });
 });

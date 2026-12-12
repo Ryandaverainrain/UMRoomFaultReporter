@@ -2,427 +2,256 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Admin dashboard for UM Digos College Classroom Fault Reporter — Manage fault reports, student roster, and system settings.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7A0C1E">
+  <meta name="description" content="Admin console for managing classroom fault reports, student roster, and cooldown settings.">
+  
   <title>UM Digos College — Classroom Fault Reporter | Admin Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="stylesheet" href="css/style.css?v=20261212b">
   <link rel="icon" type="image/png" href="img/um-logo.png">
 </head>
 <body>
-  <!-- SITE HEADER -->
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="brand-link" aria-label="University of Mindanao Digos College — Official Website">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 12V36M12 24H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
-            <path d="M24 18V30M18 24H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">UM Digos College</span>
-          <span class="brand-tagline">Classroom Fault Reporter</span>
-        </div>
-      </a>
-
-      <nav class="header-actions" aria-label="Admin navigation">
-        <a href="index.html" target="_blank" class="btn btn-tertiary btn-sm nav-home" aria-label="View public site">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-          </svg>
-          <span class="nav-label">Public Site</span>
+      <div class="brand-mark" aria-hidden="true">
+        <img src="img/um-logo.png" alt="" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg class="brand-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">UM Digos College</span>
+        <span class="brand-tagline">Classroom Fault Reporter</span>
+      </div>
+    </a>
+      <nav class="header-actions" aria-label="Admin header navigation">
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-tertiary btn-sm nav-home">
+          <span>Public Site</span>
         </a>
-
-        <button class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
-          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Log Out</button>
+        <button type="button" class="nav-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open admin navigation">
+          <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
       </nav>
-
-      <!-- Mobile Navigation Drawer -->
-      <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-      <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-        <div class="drawer-header">
-          <h3 class="drawer-title">Admin Navigation</h3>
-          <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <nav class="drawer-nav">
-          <a href="index.html" target="_blank" class="drawer-item">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
-            </svg>
-            <span>View Public Site</span>
-          </a>
-          <a href="#" class="drawer-item drawer-item-danger" id="logoutBtnMenu">
-            <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4H16C16.5523 4 5 4.44772 5 5V21"/>
-              <path d="M9 21H15"/>
-              <path d="M9 21L5 17M9 21L13 17"/>
-            </svg>
-            <span>Logout</span>
-          </a>
-        </nav>
-      </nav>
-    </nav>
+    </div>
   </header>
 
-  <!-- MAIN CONTENT -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Admin navigation" aria-modal="true">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Admin Console</h3>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-nav">
+      <a href="#dashboard" class="drawer-item drawer-item-active" data-section="dashboard">
+        <span>Overview</span>
+      </a>
+      <a href="#reports" class="drawer-item" data-section="reports">
+        <span>Manage Reports</span>
+      </a>
+      <a href="#roster" class="drawer-item" data-section="roster">
+        <span>Student Roster</span>
+      </a>
+      <a href="#settings" class="drawer-item" data-section="settings">
+        <span>System Settings</span>
+      </a>
+      <div class="drawer-divider"></div>
+      <a href="#" class="drawer-item drawer-item-danger" id="logoutBtnMenuDrawer">
+        <span>Log Out</span>
+      </a>
+    </div>
+  </nav>
+
   <main class="page-main admin-layout" role="main">
-    <!-- Sidebar (Desktop) -->
     <aside class="admin-sidebar" aria-label="Admin sidebar">
-      <nav class="admin-nav" aria-label="Admin navigation">
+      <nav aria-label="Admin sections">
         <ul class="admin-nav-list">
           <li>
             <a href="#dashboard" class="admin-nav-link active" data-section="dashboard">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              </svg>
-              <span>Dashboard</span>
+              <span>All Sections Overview</span>
             </a>
           </li>
           <li>
             <a href="#reports" class="admin-nav-link" data-section="reports">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
-                <path d="M14 2V8H20"></path>
-              </svg>
-              <span>Reports</span>
-              <span class="admin-nav-badge" id="reportsBadge" aria-label="Active reports count">0</span>
+              <span>Fault Reports</span>
+              <span class="admin-nav-badge" id="reportsBadge" aria-label="Active reported count">0</span>
             </a>
           </li>
           <li>
             <a href="#roster" class="admin-nav-link" data-section="roster">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 21V19C17 16.7909 15.2091 15 13 15H11C10.4477 15 10 14.5523 10 14V11C10 8.79086 11.7909 7 14 7H18C16.2091 7 16 8.79086 16 11V14C16 14.5523 15.5523 15 15 15H17"></path>
-                <path d="M9 11V7C9 6.79086 10.7909 5 12.5 5C14.2091 5 14 6.79086 14 9V11"></path>
-                <path d="M17 11V7C17 8.10457 16.1046 5 17 7V11"></path>
-              </svg>
               <span>Student Roster</span>
             </a>
           </li>
           <li>
             <a href="#settings" class="admin-nav-link" data-section="settings">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15A7.7 7.7 0 0 1 12 20 7.7 7.7 0 0 1 4.6 15"></path>
-                <path d="M21.5 10.5A12.2 12.2 0 0 1 12 20 12.2 12.2 0 0 1 2.5 10.5"></path>
-                <path d="M23 6.5A17.2 17.2 0 0 1 12 20 17.2 17.2 0 0 1 1 6.5"></path>
-              </svg>
-              <span>Settings</span>
+              <span>System Settings</span>
             </a>
           </li>
           <li class="admin-nav-divider"></li>
           <li>
-            <a href="#" class="admin-nav-link drawer-item-danger" id="logoutBtnMenu">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4H16C16.5523 4 5 4.44772 5 5V21"/>
-                <path d="M9 21H15"/>
-                <path d="M9 21L5 17M9 21L13 17"/>
-              </svg>
-              <span>Logout</span>
+            <a href="#" class="admin-nav-link" id="logoutBtnMenu" style="color: var(--color-error);">
+              <span>Log Out</span>
             </a>
           </li>
         </ul>
       </nav>
     </aside>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-    <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Admin navigation" aria-modal="true">
-      <div class="drawer-header">
-        <h3 class="drawer-title">Admin Navigation</h3>
-        <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+    <div>
+      <div id="adminCheckingMessage" class="loading-state" role="status" aria-live="polite">
+        <div class="spinner spinner-lg" aria-hidden="true"></div>
+        <p>Verifying administrator credentials...</p>
       </div>
-      <nav class="drawer-nav">
-        <a href="#dashboard" class="drawer-item" data-section="dashboard">
-          <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-          <span>Dashboard</span>
-        </a>
-        <a href="#reports" class="drawer-item" data-section="reports">
-          <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
-            <path d="M14 2V8H20"></path>
-          </svg>
-          <span>Reports</span>
-        </a>
-        <a href="#roster" class="drawer-item" data-section="roster">
-          <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 21V19C17 16.7909 15.2091 15 13 15H11C10.4477 15 10 14.5523 10 14V11C10 8.79086 11.7909 7 14 7H18C16.2091 7 16 8.79086 16 11V14C16 14.5523 15.5523 15 15 15H17"></path>
-            <path d="M9 11V7C9 6.79086 10.7909 5 12.5 5C14.2091 5 14 6.79086 14 9V11"></path>
-            <path d="M17 11V7C17 8.10457 16.1046 5 17 7V11"></path>
-          </svg>
-          <span>Student Roster</span>
-        </a>
-        <a href="#settings" class="drawer-item" data-section="settings">
-          <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15A7.7 7.7 0 0 1 12 20 7.7 7.7 0 0 1 4.6 15"></path>
-            <path d="M21.5 10.5A12.2 12.2 0 0 1 12 20 12.2 12.2 0 0 1 2.5 10.5"></path>
-            <path d="M23 6.5A17.2 17.2 0 0 1 12 20 17.2 17.2 0 0 1 1 6.5"></path>
-          </svg>
-          <span>Settings</span>
-        </a>
-        <div class="drawer-divider"></div>
-        <a href="#" class="drawer-item drawer-item-danger" id="logoutBtnMenuDrawer">
-          <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4H16C16.5523 4 5 4.44772 5 5V21"></path>
-            <path d="M9 21H15"></path>
-            <path d="M9 21L5 17M9 21L13 17"></path>
-          </svg>
-          <span>Logout</span>
-        </a>
-      </nav>
-    </nav>
-  </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="page-main admin-layout" role="main">
-    <!-- Loading State -->
-    <div id="adminCheckingMessage" class="loading-state" role="status" aria-live="polite">
-      <div class="spinner spinner-lg" aria-hidden="true"></div>
-      <p>Checking admin access...</p>
-    </div>
+      <div id="adminContent" style="display:none;" hidden>
+        <!-- SUMMARY KPI SECTION -->
+        <section id="dashboard" class="admin-section" aria-labelledby="dashboard-heading">
+          <header class="admin-section-header">
+            <h2 id="dashboard-heading">Maintenance Console</h2>
+            <span class="badge badge-neutral">Live Sync Enabled</span>
+          </header>
 
-    <!-- ADMIN CONTENT -->
-    <div id="adminContent" hidden>
-      <!-- DASHBOARD SECTION -->
-      <section id="dashboard" class="admin-section active" aria-labelledby="dashboard-heading">
-        <header class="admin-section-header">
-          <h2 id="dashboard-heading">Admin Dashboard</h2>
-          <button id="logoutBtn" class="btn btn-danger btn-sm">Log Out</button>
-        </header>
+          <div class="stats-bar stats-4">
+            <article class="stat-card stat-submitted">
+              <span class="stat-value" id="statSubmitted">0</span>
+              <span class="stat-label">Total Reports</span>
+            </article>
+            <article class="stat-card stat-active">
+              <span class="stat-value" id="statActive">0</span>
+              <span class="stat-label">Active (Reported)</span>
+            </article>
+            <article class="stat-card stat-processing">
+              <span class="stat-value" id="statProcessing">0</span>
+              <span class="stat-label">Processing</span>
+            </article>
+            <article class="stat-card stat-completed">
+              <span class="stat-value" id="statCompleted">0</span>
+              <span class="stat-label">Completed</span>
+            </article>
+          </div>
+        </section>
 
-        <div class="stats-bar">
-          <article class="stat-card stat-submitted reveal">
-            <span class="stat-value" id="statSubmitted">0</span>
-            <span class="stat-label">Total Reports</span>
-          </article>
-          <article class="stat-card stat-active reveal" style="animation-delay: 100ms;">
-            <span class="stat-value" id="statActive">0</span>
-            <span class="stat-label">Active (Reported)</span>
-          </article>
-          <article class="stat-card stat-processing reveal" style="animation-delay: 200ms;">
-            <span class="stat-value" id="statProcessing">0</span>
-            <span class="stat-label">Processing</span>
-          </article>
-          <article class="stat-card stat-completed reveal" style="animation-delay: 300ms;">
-            <span class="stat-value" id="statCompleted">0</span>
-            <span class="stat-label">Completed</span>
-          </article>
-        </div>
-
-        <div class="action-cards">
-          <a href="#reports" class="action-card primary" data-section="reports">
-            <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
-              <path d="M14 2V8H20"></path>
-            </svg>
-            <div>
-              <h3>Manage Reports</h3>
-              <p>View, update status, or delete reports.</p>
-            </div>
-          </a>
-          <a href="#roster" class="action-card" data-section="roster">
-            <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17 21V19C17 16.7909 15.2091 15 13 15H11C10.4477 15 10 14.5523 10 14V11C10 8.79086 11.7909 7 14 7H18C16.2091 7 16 8.79086 16 11V14C16 14.5523 15.5523 15 15 15H17"></path>
-              <path d="M9 11V7C9 6.79086 10.7909 5 12.5 5C14.2091 5 14 6.79086 14 9V11"></path>
-              <path d="M17 11V7C17 8.10457 16.1046 5 17 7V11"></path>
-            </svg>
-            <div>
-              <h3>Student Roster</h3>
-              <p>Manage student accounts and activations.</p>
-            </div>
-          </a>
-          <a href="#settings" class="action-card" data-section="settings">
-            <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15A7.7 7.7 0 0 1 12 20 7.7 7.7 0 0 1 4.6 15"></path>
-              <path d="M21.5 10.5A12.2 12.2 0 0 1 12 20 12.2 12.2 0 0 1 2.5 10.5"></path>
-              <path d="M23 6.5A17.2 17.2 0 0 1 12 20 17.2 17.2 0 0 1 1 6.5"></path>
-            </svg>
-            <div>
-              <h3>Settings</h3>
-              <p>Configure cooldown and system options.</p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- REPORTS SECTION -->
-      <section id="reports" class="admin-section" aria-labelledby="reports-heading" hidden>
-        <header class="admin-section-header">
-          <h2 id="reports-heading">Manage Reports</h2>
-          <div class="admin-section-actions">
-            <div class="search-box" role="search">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="search" id="reportsSearch" placeholder="Search reports..." aria-label="Search reports">
-            </div>
-            <div class="filter-group">
+        <!-- REPORTS SECTION -->
+        <section id="reports" class="admin-section" aria-labelledby="reports-heading">
+          <header class="admin-section-header">
+            <h2 id="reports-heading">Manage Fault Reports</h2>
+            <div class="admin-section-actions">
+              <div class="search-box" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="reportsSearch" placeholder="Search room, code, reporter..." aria-label="Search reports">
+              </div>
               <label for="statusFilter" class="sr-only">Filter by status</label>
-              <select id="statusFilter" class="form-field-select" style="width: auto;">
+              <select id="statusFilter" class="form-field-select" style="width: auto; min-height: 42px;">
                 <option value="">All Statuses</option>
                 <option value="Reported">Reported</option>
                 <option value="Processing">Processing</option>
                 <option value="Completed">Completed</option>
               </select>
             </div>
-          </div>
-        </header>
+          </header>
 
-        <div id="adminSections">
-          <p style="text-align:center; color: var(--color-text-muted); font-style: italic;">Loading reports from database...</p>
-        </div>
-      </section>
-
-      <!-- STUDENT ROSTER SECTION -->
-      <section id="roster" class="admin-section" aria-labelledby="roster-heading" hidden>
-        <header class="admin-section-header">
-          <h2 id="roster-heading">Student Roster</h2>
-          <p class="admin-section-subtitle">All students in the database. Activated students have set passwords.</p>
-        </header>
-
-        <div class="admin-roster-card">
-          <div class="roster-header-row">
-            <div>
-              <h3>Student Roster</h3>
-              <p class="admin-settings-note">Everyone in the database, activated or not. Passwords and emails aren't shown here.</p>
+          <div id="adminSections">
+            <div class="loading-state" role="status">
+              <div class="spinner" aria-hidden="true"></div>
+              <p>Loading fault reports...</p>
             </div>
-            <button type="button" id="rosterToggleBtn" class="roster-toggle-btn">Show Roster</button>
           </div>
-          <div id="rosterGrid" class="roster-grid" hidden>
-            <p class="admin-empty-note">Loading roster...</p>
+        </section>
+
+        <!-- STUDENT ROSTER SECTION -->
+        <section id="roster" class="admin-section" aria-labelledby="roster-heading">
+          <div class="admin-roster-card">
+            <div class="roster-header-row">
+              <div>
+                <h3 id="roster-heading">Student Roster</h3>
+                <p class="admin-settings-note" style="margin-bottom:0;">Registered and pre-loaded student accounts. Emails and passwords are hidden for privacy.</p>
+              </div>
+              <button type="button" id="rosterToggleBtn" class="roster-toggle-btn">Show Roster</button>
+            </div>
+            <div id="rosterGrid" class="roster-grid" style="display:none;" hidden></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- SETTINGS SECTION -->
-      <section id="settings" class="admin-section" aria-labelledby="settings-heading" hidden>
-        <header class="admin-section-header">
-          <h2 id="settings-heading">System Settings</h2>
-        </header>
-
-        <div class="admin-settings-card">
-          <h3>Report Cooldown</h3>
-          <p class="admin-settings-note">How long a student must wait between report submissions.</p>
-          <div class="cooldown-select-row" id="cooldownSelectRow">
-            <button type="button" class="cooldown-option-btn" data-minutes="1">1 min</button>
-            <button type="button" class="cooldown-option-btn" data-minutes="5">5 min</button>
-            <button type="button" class="cooldown-option-btn" data-minutes="10">10 min</button>
+        <!-- SETTINGS SECTION -->
+        <section id="settings" class="admin-section" aria-labelledby="settings-heading">
+          <div class="admin-settings-card">
+            <h3 id="settings-heading">Report Cooldown Duration</h3>
+            <p class="admin-settings-note">Minimum waiting time required between consecutive fault submissions from the same student account.</p>
+            <div class="cooldown-select-row" id="cooldownSelectRow">
+              <button type="button" class="cooldown-option-btn" data-minutes="1">1 min</button>
+              <button type="button" class="cooldown-option-btn" data-minutes="5">5 min</button>
+              <button type="button" class="cooldown-option-btn" data-minutes="10">10 min</button>
+            </div>
           </div>
-        </div>
 
-        <div class="admin-settings-card">
-          <h3>System Information</h3>
-          <p class="admin-settings-note">Current system version and configuration.</p>
-          <dl class="system-info">
-            <dt>Version</dt>
-            <dd>1.0.0 (Build 20261212)</dd>
-            <dt>Environment</dt>
-            <dd>Production</dd>
-            <dt>Database</dt>
-            <dd>Supabase PostgreSQL</dd>
-            <dt>Auth</dt>
-            <dd>Supabase Auth (Email OTP)</dd>
-            <dt>Storage</dt>
-            <dd>Supabase Storage (fault-images)</dd>
-          </dl>
-        </div>
-      </section>
+          <div class="admin-settings-card">
+            <h3>System Information</h3>
+            <p class="admin-settings-note">Active deployment configuration.</p>
+            <dl class="system-info">
+              <dt>Build</dt>
+              <dd>1.1.0 (Enhanced Release)</dd>
+              <dt>Database</dt>
+              <dd>Supabase PostgreSQL + RLS</dd>
+              <dt>Auth</dt>
+              <dd>Supabase Auth (Email OTP + Admin Role Check)</dd>
+              <dt>Storage</dt>
+              <dd>Supabase Storage (fault-images)</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Admin navigation" aria-modal="true">
-    <div class="drawer-header">
-      <h3 class="drawer-title">Admin Navigation</h3>
-      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+  <!-- PHOTO EVIDENCE LIGHTBOX MODAL -->
+  <div id="photoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-container" style="max-width: 680px;">
+      <header class="modal-header">
+        <h3 id="photoModalTitle" class="modal-title">Photo Evidence</h3>
+        <button type="button" class="modal-close" id="photoModalCloseBtn" aria-label="Close photo preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <div class="modal-body" style="align-items:center; text-align:center;">
+        <img id="photoModalImg" src="" alt="Annotated fault photo proof" style="max-height: 60dvh; width: auto; border-radius: var(--radius-md);">
+        <p id="photoModalCaption" style="font-weight: 600; color: var(--color-text-primary);"></p>
+      </div>
+      <footer class="modal-footer">
+        <a id="photoModalExternal" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Size &nearr;</a>
+      </footer>
     </div>
-    <nav class="drawer-nav">
-      <a href="#dashboard" class="drawer-item" data-section="dashboard">
-        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-        </svg>
-        <span>Dashboard</span>
-      </a>
-      <a href="#reports" class="drawer-item" data-section="reports">
-        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"></path>
-          <path d="M14 2V8H20"></path>
-        </svg>
-        <span>Reports</span>
-      </a>
-      <a href="#roster" class="drawer-item" data-section="roster">
-        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17 21V19C17 16.7909 15.2091 15 13 15H11C10.4477 15 10 14.5523 10 14V11C10 8.79086 11.7909 7 14 7H18C16.2091 7 16 8.79086 16 11V14C16 14.5523 15.5523 15 15 15H17"></path>
-          <path d="M9 11V7C9 6.79086 10.7909 5 12.5 5C14.2091 5 14 6.79086 14 9V11"></path>
-          <path d="M17 11V7C17 8.10457 16.1046 5 17 7V11"></path>
-        </svg>
-        <span>Student Roster</span>
-      </a>
-      <a href="#settings" class="drawer-item" data-section="settings">
-        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15A7.7 7.7 0 0 1 12 20 7.7 7.7 0 0 1 4.6 15"></path>
-          <path d="M21.5 10.5A12.2 12.2 0 0 1 12 20 12.2 12.2 0 0 1 2.5 10.5"></path>
-          <path d="M23 6.5A17.2 17.2 0 0 1 12 20 17.2 17.2 0 0 1 1 6.5"></path>
-        </svg>
-        <span>Settings</span>
-      </a>
-      <div class="drawer-divider"></div>
-      <a href="#" class="drawer-item drawer-item-danger" id="logoutBtnMenuDrawer">
-        <svg class="drawer-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4H16C16.5523 4 5 4.44772 5 5V21"></path>
-          <path d="M9 21H15"></path>
-          <path d="M9 21L5 17M9 21L13 17"></path>
-        </svg>
-        <span>Logout</span>
-      </a>
-    </nav>
-  </nav>
+  </div>
 
-  <!-- Mobile Nav Drawer Overlay -->
-  <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-
-  <!-- SCRIPTS -->
+  
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>UM Digos College — Classroom Fault Reporter</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://digos.umindanao.edu.ph/" target="_blank" rel="noopener" class="footer-link">UMDC Website</a>
+        <a href="about.html" class="footer-link">About This System</a>
+        <a href="student-login.html" class="footer-link">Student Portal</a>
+        <a href="login.html" class="footer-link">Admin Portal</a>
+      </nav>
+      <p class="footer-copyright">&copy; 2026 UM Digos College Classroom Fault Reporter. Information Management academic project.</p>
+    </div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20261212a"></script>
-  <script src="js/admin.js?v=20261212a"></script>
+  <script src="js/main.js?v=20261212b"></script>
+  <script src="js/admin.js?v=20261212b"></script>
 </body>
 </html>
