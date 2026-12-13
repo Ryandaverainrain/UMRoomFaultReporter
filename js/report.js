@@ -4,7 +4,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_VgqXILKX-W4SLAsojQWNGw_ngHksJCU';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// --- SPAM PREVENTION: cooldown per device (duration is admin-configurable) ---
+// --- SPAM PREVENTION: cooldown per account/device (duration is admin-configurable) ---
 let COOLDOWN_MS = 10 * 60 * 1000;
 const COOLDOWN_KEY = "umrfr_last_report_time";
 let cooldownInterval = null;
@@ -46,14 +46,6 @@ function startCooldown() {
   cooldownInterval = setInterval(tick, 1000);
 }
 
-function notifyError(message) {
-  if (window.UMRFR && typeof UMRFR.showToast === "function") {
-    UMRFR.showToast(message, "error");
-  } else {
-    alert(message);
-  }
-}
-
 // ============================================================
 // CAMERA FLOW STATE
 // ============================================================
@@ -66,19 +58,32 @@ let pendingReportCode = null;
 let studentProfile = null;
 let currentSession = null;
 
+function getCameraOverlay() {
+  return document.getElementById("cameraOverlay");
+}
+
 function showCamStep(id) {
   ["camStepInstruction", "camStepReference", "camStepLive", "camStepReview", "camStepAnnotate"]
-    .forEach(s => document.getElementById(s).style.display = (s === id ? "flex" : "none"));
+    .forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.style.display = (s === id ? "flex" : "none");
+    });
 }
 
 function openCameraOverlay() {
-  document.getElementById("cameraOverlay").style.display = "flex";
+  const overlay = getCameraOverlay();
+  if (!overlay) return;
+  overlay.hidden = false;
+  overlay.style.display = "flex";
   showCamStep("camStepInstruction");
 }
 
 function closeCameraOverlay() {
   stopStream();
-  document.getElementById("cameraOverlay").style.display = "none";
+  const overlay = getCameraOverlay();
+  if (!overlay) return;
+  overlay.style.display = "none";
+  overlay.hidden = true;
 }
 
 function stopStream() {
@@ -105,7 +110,7 @@ async function startCamera() {
     flashBtn.classList.remove("active");
   } catch (err) {
     console.error("Camera error:", err);
-    notifyError("Couldn't access your camera. Please allow camera permission and try again.");
+    alert("Couldn't access your camera. Please allow camera permission and try again.");
     closeCameraOverlay();
   }
 }
@@ -183,6 +188,7 @@ function getCanvasPoint(e) {
 
 function setupAnnotateDrawing() {
   const canvas = document.getElementById("camAnnotateCanvas");
+  if (!canvas) return;
   let drawing = false;
   let start = null;
 
@@ -213,6 +219,25 @@ function setupAnnotateDrawing() {
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointerleave", onUp);
+}
+
+// Helper to resolve form elements across enhanced & legacy report.html layouts
+function getRoomInput() {
+  return document.getElementById("room") || document.getElementById("classroomName");
+}
+
+function getEquipmentValue() {
+  const el = document.getElementById("equipment") || document.getElementById("equipmentName");
+  if (!el) return "";
+  if (el.tagName === "SELECT" && el.selectedIndex >= 0) {
+    const opt = el.options[el.selectedIndex];
+    return opt && opt.value ? opt.text.trim() : "";
+  }
+  return el.value.trim();
+}
+
+function getDescriptionInput() {
+  return document.getElementById("description") || document.getElementById("problemDescription");
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -258,7 +283,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ===== SYNC COOLDOWN FROM SERVER ON PAGE LOAD =====
   async function syncCooldownFromServer() {
     try {
-      console.log("[Report] Fetching latest submit time from server...");
       const { data: tickets, error } = await supabaseClient
         .from("fault_tickets")
         .select("submitted_at")
@@ -273,12 +297,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const elapsed = Date.now() - lastSubmit;
         const remaining = COOLDOWN_MS - elapsed;
 
-        console.log("[Report] Last submit:", new Date(lastSubmit).toLocaleString(), "| Remaining:", remaining, "ms");
-
         if (remaining > 0) {
           localStorage.setItem(COOLDOWN_KEY, lastSubmit.toString());
           startCooldown();
-          console.log("[Report] Cooldown active — started timer UI");
         } else {
           localStorage.removeItem(COOLDOWN_KEY);
         }
@@ -297,29 +318,51 @@ document.addEventListener("DOMContentLoaded", async () => {
     window.location.href = "index.html";
   });
 
-  const classroomName = document.getElementById("classroomName");
-  const problemDescription = document.getElementById("problemDescription");
-  const descCountNum = document.getElementById("desc-count");
+  const roomInput = getRoomInput();
+  const descriptionInput = getDescriptionInput();
+  const descCountEl = document.getElementById("desc-count");
   const consentCheck = document.getElementById("consentCheck");
   const submitBtn = document.getElementById("submitBtn");
   const faultForm = document.getElementById("faultForm");
 
-  classroomName.addEventListener("input", (event) => {
-    event.target.value = event.target.value.toUpperCase();
-  });
-
-  if (problemDescription && descCountNum) {
-    problemDescription.addEventListener("input", () => {
-      descCountNum.textContent = problemDescription.value.length;
+  // Attach typable Room & Campus Facility autocomplete (A1–D20 + UMDC facilities)
+  if (roomInput && window.UMRFR_ROOMS) {
+    window.UMRFR_ROOMS.attachRoomAutocomplete(roomInput, {
+      listEl: document.getElementById("roomSuggestionsList")
     });
+  } else if (roomInput) {
+    roomInput.addEventListener("input", (event) => {
+      event.target.value = event.target.value.toUpperCase();
+    });
+  }
+
+  // Live description character count
+  if (descriptionInput && descCountEl) {
+    const updateCount = () => {
+      descCountEl.textContent = descriptionInput.value.length.toString();
+    };
+    descriptionInput.addEventListener("input", updateCount);
+    updateCount();
   }
 
   consentCheck.addEventListener("change", (event) => {
     submitBtn.disabled = !event.target.checked;
   });
 
+  // Prevent accidental native form submission on Enter; trigger camera flow instead
+  faultForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!submitBtn.disabled) {
+      submitBtn.click();
+    }
+  });
+
   // "Take Photo & Submit" — validates the text fields, then opens the camera flow
-  submitBtn.addEventListener("click", () => {
+  submitBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (roomInput && window.UMRFR_ROOMS) {
+      roomInput.value = window.UMRFR_ROOMS.normalizeRoomValue(roomInput.value);
+    }
     if (!faultForm.checkValidity()) {
       faultForm.reportValidity();
       return;
@@ -380,9 +423,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("camSubmitBtn").addEventListener("click", submitFinalReport);
 
-  document.getElementById("successOkBtn").addEventListener("click", () => {
+  const closeSuccess = () => {
     window.location.href = "student-dashboard.html";
-  });
+  };
+  document.getElementById("successOkBtn").addEventListener("click", closeSuccess);
+  const successCloseBtn = document.getElementById("successCloseBtn");
+  if (successCloseBtn) successCloseBtn.addEventListener("click", closeSuccess);
 });
 
 async function submitFinalReport() {
@@ -403,16 +449,24 @@ async function submitFinalReport() {
       .from("fault-images")
       .getPublicUrl(fileName);
 
+    const roomInput = getRoomInput();
+    const rawRoom = roomInput ? roomInput.value : "";
+    const normalizedRoom = window.UMRFR_ROOMS
+      ? window.UMRFR_ROOMS.normalizeRoomValue(rawRoom)
+      : rawRoom.trim().toUpperCase();
+
+    const descriptionInput = getDescriptionInput();
+
     const newTicket = {
       report_code: pendingReportCode,
       reporter_type: "Student",
       reporter_name: studentProfile ? `${studentProfile.first_name} ${studentProfile.last_name}` : "Unknown",
       reporter_id_number: studentProfile ? studentProfile.student_id : "",
       student_user_id: currentSession.user.id,
-      classroom_name: document.getElementById("classroomName").value,
-      equipment_name: document.getElementById("equipmentName").value,
-      location_in_room: document.getElementById("locationInRoom").value,
-      issue_description: document.getElementById("problemDescription").value,
+      classroom_name: normalizedRoom,
+      equipment_name: getEquipmentValue(),
+      location_in_room: document.getElementById("locationInRoom").value.trim(),
+      issue_description: descriptionInput ? descriptionInput.value.trim() : "",
       image_url: publicUrlData.publicUrl,
       reference_point: referencePoint,
       status: "Reported"
@@ -423,7 +477,6 @@ async function submitFinalReport() {
     let rpcError = null;
 
     try {
-      console.log("[Report] Checking server-side cooldown via RPC...");
       const { data: cooldownOk, error } = await supabaseClient.rpc(
         'check_report_cooldown',
         {
@@ -437,23 +490,17 @@ async function submitFinalReport() {
 
       if (error) {
         console.warn("[Report] RPC error (falling back to client-side):", error.message, error.details, error.hint);
-      } else {
-        console.log("[Report] Server cooldown check result:", cooldownOk);
       }
     } catch (rpcErr) {
       console.warn("[Report] RPC call failed (falling back to client-side):", rpcErr.message);
       rpcError = rpcErr;
     }
 
-    // If RPC failed or returned false, check client-side cooldown as fallback
     if (rpcError || !serverCooldownOk) {
       const clientRemaining = getRemainingCooldown();
-      console.log("[Report] Client-side cooldown remaining:", clientRemaining, "ms");
-
       if (clientRemaining > 0) {
         throw new Error(`COOLDOWN_ACTIVE: Please wait ${formatTime(clientRemaining)} before submitting another report.`);
       }
-
       if (rpcError) {
         console.warn("[Report] Proceeding without server cooldown verification due to RPC error:", rpcError.message);
       }
@@ -470,23 +517,26 @@ async function submitFinalReport() {
 
     const firstName = studentProfile ? studentProfile.first_name : "there";
     document.getElementById("successTitle").textContent = `Thank you, ${firstName}!`;
-    document.getElementById("successCode").textContent = `Report Code: ${pendingReportCode}`;
+    const reportCodeValue = document.getElementById("reportCodeValue");
+    if (reportCodeValue) {
+      reportCodeValue.textContent = pendingReportCode;
+    } else {
+      document.getElementById("successCode").textContent = `Report Code: ${pendingReportCode}`;
+    }
     document.getElementById("successModal").style.display = "flex";
 
     document.getElementById("faultForm").reset();
+    const descCountEl = document.getElementById("desc-count");
+    if (descCountEl) descCountEl.textContent = "0";
     document.getElementById("submitBtn").disabled = true;
-
-    const descCountNum = document.getElementById("desc-count");
-    if (descCountNum) descCountNum.textContent = "0";
 
   } catch (error) {
     console.error("[Report] Submit error:", error);
-
     const errorMsg = error.message || String(error);
 
     if (errorMsg.includes("COOLDOWN_ACTIVE") || errorMsg.includes("cooldown")) {
       const waitMsg = errorMsg.replace("COOLDOWN_ACTIVE: ", "");
-      notifyError(waitMsg || "Please wait before submitting another report.");
+      alert(waitMsg || "Please wait before submitting another report.");
 
       try {
         const { data: settingRow } = await supabaseClient
@@ -500,9 +550,9 @@ async function submitFinalReport() {
       }
       startCooldown();
     } else if (errorMsg.includes("row-level security") || errorMsg.includes("policy") || errorMsg.includes("permission")) {
-      notifyError("Submission blocked by security policy. Please contact administrator.\n\nDetails: " + errorMsg);
+      alert("Submission blocked by security policy. Please contact administrator.\n\nDetails: " + errorMsg);
     } else {
-      notifyError("Error submitting report: " + errorMsg);
+      alert("Error submitting report: " + errorMsg);
     }
   } finally {
     UMRFR.setButtonLoading(submitBtn, false);
