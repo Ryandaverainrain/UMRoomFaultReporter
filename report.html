@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Report a classroom fault at UM Digos College — Snap a photo, pin the location, and submit.">
+  <meta name="description" content="Report a classroom fault at UM Digos College — Snap a photo, pin the location, submit.">
   <title>UM Digos College — Classroom Fault Reporter | Report Issue</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261213a">
+  <link rel="stylesheet" href="css/style.css?v=20261213b">
   <link rel="icon" type="image/png" href="img/um-logo.png">
   <style>
-    /* Brand Logo Image inside Header */
+    /* Official UM Digos College Logo Badge */
     .brand-mark {
       width: 46px;
       height: 46px;
@@ -33,7 +33,7 @@
       display: block;
     }
 
-    /* Header Mobile Dropdown Compatibility with main.js */
+    /* Header Dropdown Menu (compatible with js/main.js) */
     .site-header .header-inner {
       position: relative;
     }
@@ -87,7 +87,7 @@
       color: #ffffff;
     }
 
-    /* Session Bar */
+    /* Session Bar Alignment */
     .session-bar {
       display: flex;
       align-items: center;
@@ -102,226 +102,102 @@
       color: var(--color-text-secondary);
     }
 
-    .session-bar button {
-      background: none;
-      border: none;
-      color: var(--color-error);
-      font-weight: var(--weight-bold);
-      font-size: var(--text-xs);
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      white-space: nowrap;
+    .session-bar .btn {
+      margin-top: 0;
+      width: auto;
+      flex-shrink: 0;
     }
 
-    .session-bar button:hover {
-      background: var(--color-error-bg);
-    }
-
-    /* Fullscreen Camera Overlay (matches report.js showCamStep IDs) */
-    .camera-overlay {
-      position: fixed;
-      inset: 0;
-      background: #0A0A0A;
-      z-index: 10000;
-      display: none;
-      flex-direction: column;
-    }
-
-    .camera-step {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Room & Campus Facility Autocomplete */
+    .room-autocomplete-wrap {
       position: relative;
       width: 100%;
-      height: 100%;
-      padding: var(--space-5);
-      box-sizing: border-box;
     }
 
-    .camera-step-inner {
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
-      color: #ffffff;
-    }
-
-    .camera-step-inner h2 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      color: var(--color-gold);
-      margin-bottom: var(--space-3);
-    }
-
-    .camera-step-inner p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #E5E1DC;
-      margin-bottom: var(--space-5);
-    }
-
-    .camera-stand-note {
-      background: rgba(232, 185, 35, 0.14);
-      border: 1.5px solid var(--color-gold);
-      color: var(--color-gold);
-      font-size: 0.85rem;
-      font-weight: var(--weight-semibold);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: var(--space-5);
-      line-height: 1.5;
-    }
-
-    .cam-ref-btn {
-      width: 100%;
-      max-width: 100%;
-      margin-bottom: var(--space-3);
-      justify-content: center;
-    }
-
-    #camStepLive {
-      background: #000000;
-      padding: 0;
-    }
-
-    #camVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 0;
-    }
-
-    .camera-live-controls {
+    .room-suggestions {
       position: absolute;
-      bottom: 32px;
+      top: calc(100% + 4px);
       left: 0;
       right: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 36px;
-      margin-top: 0;
-    }
-
-    .camera-icon-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .camera-icon-btn.active {
-      background: var(--color-gold);
-      color: #1A1614;
-    }
-
-    .camera-shutter-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
+      z-index: 60;
+      max-height: 260px;
+      overflow-y: auto;
       background: #ffffff;
-      border: 5px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 4px;
+    }
+
+    .room-suggestions[hidden] {
+      display: none !important;
+    }
+
+    .room-suggestion-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      text-align: left;
       cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #1f2937;
+      transition: background-color 0.12s ease;
     }
 
-    .camera-review-img {
-      max-width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
-      border-radius: var(--radius-lg);
+    .room-suggestion-item:hover,
+    .room-suggestion-item.active {
+      background: #fdf2f4;
+      color: #7a0019;
     }
 
-    .camera-review-controls,
-    .camera-annotate-controls {
-      display: flex;
-      gap: 14px;
-      margin-top: 18px;
+    .room-suggestion-main {
+      font-weight: 600;
+      line-height: 1.3;
     }
 
-    .camera-review-controls .btn,
-    .camera-annotate-controls .btn {
-      min-width: 135px;
-      margin-top: 0;
+    .room-suggestion-main mark {
+      background: #fde68a;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
     }
 
-    .camera-annotate-hint {
-      color: #ffffff;
-      font-size: 0.88rem;
-      text-align: center;
-      margin-bottom: 12px;
-      max-width: 420px;
+    .room-suggestion-meta {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .camera-canvas-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      overflow: hidden;
+    .room-badge-room {
+      background: #f3f4f6;
+      color: #4b5563;
     }
 
-    #camAnnotateCanvas {
-      max-width: 100%;
-      max-height: 68vh;
-      touch-action: none;
-      border-radius: var(--radius-lg);
-      cursor: crosshair;
+    .room-badge-facility {
+      background: #fef3c7;
+      color: #92400e;
     }
 
-    /* Success Modal (avoids .modal-overlay:not(.active) !important conflict with report.js) */
-    .um-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(26, 22, 20, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-4);
-      z-index: 10001;
+    .room-suggestion-empty {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #6b7280;
     }
 
-    .um-modal-backdrop .modal-content {
-      background: var(--color-surface-0);
-      padding: var(--space-7) var(--space-6);
-      border-radius: var(--radius-xl);
-      max-width: 410px;
-      width: 100%;
-      text-align: center;
-      box-shadow: var(--shadow-4);
-      border-top: 5px solid var(--color-success);
-    }
-
-    .um-modal-backdrop h2 {
-      color: var(--color-success);
-      margin-bottom: var(--space-2);
-      font-size: var(--text-h2);
-    }
-
-    .um-modal-backdrop p {
-      color: var(--color-text-secondary);
-      margin-bottom: var(--space-2);
-      font-size: var(--text-body-sm);
-    }
-
-    #successCode {
-      font-family: var(--font-mono);
-      font-size: var(--text-h3);
-      font-weight: var(--weight-bold);
-      color: var(--color-maroon);
-      background: var(--color-surface-2);
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      margin: var(--space-3) 0 var(--space-5);
+    /* Ensure inline flex display from report.js always overrides hidden modal CSS */
+    #successModal[style*="display: flex"],
+    #cameraOverlay[style*="display: flex"] {
+      display: flex !important;
     }
   </style>
 </head>
@@ -340,13 +216,11 @@
       </a>
 
       <nav class="header-actions" aria-label="Main navigation">
-        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm" style="color: #ffffff;" aria-label="Back to Dashboard">
+        <a href="student-dashboard.html" class="btn btn-tertiary btn-sm nav-home" aria-label="Back to Dashboard">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 11.5L12 4L21 11.5"></path>
-            <path d="M5 10V20H19V10"></path>
-            <path d="M9.5 20V14H14.5V20"></path>
+            <path d="M3 11.5L12 4L21 11.5"/><path d="M5 10V20H19V10"/><path d="M9.5 20V14H14.5V20"/>
           </svg>
-          <span>Dashboard</span>
+          <span class="nav-label">Dashboard</span>
         </a>
 
         <button class="nav-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="dropdownMenu" aria-label="Toggle navigation menu">
@@ -358,7 +232,7 @@
         </button>
       </nav>
 
-      <!-- Dropdown Menu (wired to main.js #menuToggle / #dropdownMenu) -->
+      <!-- Navigation Dropdown Menu (wired to js/main.js #menuToggle / #dropdownMenu) -->
       <div class="header-dropdown" id="dropdownMenu" role="menu">
         <a href="student-dashboard.html" role="menuitem">Dashboard</a>
         <a href="report.html" class="dropdown-primary" role="menuitem">Report a Fault</a>
@@ -372,84 +246,171 @@
   <!-- MAIN CONTENT -->
   <main class="page-main page-main-narrow">
     <div class="form-container">
-      <h2>Submit a Fault Report</h2>
-      <p class="subtext">Tell us what's wrong and where — we'll take it from there.</p>
+      <header class="form-header">
+        <h2>Submit a Fault Report</h2>
+        <p class="subtext">Tell us what's wrong and where — we'll take it from there.</p>
+      </header>
 
       <!-- Session Bar -->
       <div class="session-bar" id="sessionBar" style="display:none;" role="status" aria-live="polite">
         <span id="sessionInfo"></span>
-        <button type="button" id="logoutBtn">Log Out</button>
+        <button type="button" id="logoutBtn" class="btn btn-tertiary btn-sm">Log Out</button>
       </div>
 
       <!-- Cooldown Notice -->
       <div id="cooldownNotice" class="cooldown-notice" style="display:none;" role="status" aria-live="polite">
         <p class="cooldown-title">⏳ Please wait before submitting another report</p>
-        <p class="cooldown-sub">To prevent spam, only one report is allowed per cooldown period.</p>
+        <p class="cooldown-sub">To prevent spam, only one report is allowed every 10 minutes per account.</p>
         <p class="cooldown-timer" id="cooldownTimer">10:00</p>
       </div>
 
       <!-- MAIN FORM -->
-      <form id="faultForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="classroomName">Room <span style="color: var(--color-error);">*</span></label>
-            <input type="text" id="classroomName" maxlength="20" placeholder="e.g., A1, B12, OPL" required autocomplete="off">
-            <small>Format: Building letter + room number (e.g. A1, B12, C5) or room name.</small>
+      <form id="faultForm" novalidate>
+        <!-- SECTION 1: LOCATION -->
+        <section class="form-section" aria-labelledby="location-heading">
+          <h3 id="location-heading" class="form-section-title">Location</h3>
+          <p class="form-section-subtitle">Type a room number (A1–D20) or select a UMDC campus facility.</p>
+
+          <div class="form-field">
+            <label for="room" class="form-field-label">Room or Facility <span class="required" aria-hidden="true">*</span></label>
+            <div class="room-autocomplete-wrap">
+              <input
+                type="text"
+                id="room"
+                name="room"
+                class="form-field-input"
+                maxlength="40"
+                placeholder="e.g., B15, AVR, LRC, Canteen"
+                required
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="roomSuggestionsList"
+              >
+              <div id="roomSuggestionsList" class="room-suggestions" role="listbox" hidden></div>
+            </div>
+            <span class="form-field-hint">Type a room code (A1–A20, B1–B20, C1–C20, D1–D20) or campus facility (e.g., AVR, LRC, OPL, Canteen, Common CR)</span>
+          </div>
+        </section>
+
+        <!-- SECTION 2: EQUIPMENT & ISSUE -->
+        <section class="form-section" aria-labelledby="equipment-heading">
+          <h3 id="equipment-heading" class="form-section-title">Equipment &amp; Issue</h3>
+          <p class="form-section-subtitle">What equipment is affected and what's wrong?</p>
+
+          <div class="form-field">
+            <label for="equipment" class="form-field-label">Equipment Type <span class="required" aria-hidden="true">*</span></label>
+            <select id="equipment" name="equipment" class="form-field-select" required>
+              <option value="">Select equipment</option>
+              <optgroup label="Electrical &amp; AV">
+                <option value="Projector">Projector</option>
+                <option value="Air Conditioner">Air Conditioner</option>
+                <option value="Electric Fan">Electric Fan</option>
+                <option value="Power Outlet">Power Outlet</option>
+                <option value="Lighting Fixture">Lighting Fixture</option>
+                <option value="Speaker System">Speaker System</option>
+                <option value="Projector Screen">Projector Screen</option>
+                <option value="Computer / Monitor">Computer / Monitor</option>
+              </optgroup>
+              <optgroup label="Furniture &amp; Fixtures">
+                <option value="Chair">Chair</option>
+                <option value="Desk / Table">Desk / Table</option>
+                <option value="Whiteboard">Whiteboard</option>
+                <option value="Door / Window">Door / Window</option>
+                <option value="Cabinet / Shelf">Cabinet / Shelf</option>
+              </optgroup>
+              <optgroup label="Plumbing">
+                <option value="Faucet / Sink">Faucet / Sink</option>
+                <option value="Toilet">Toilet</option>
+                <option value="Floor Drain">Floor Drain</option>
+              </optgroup>
+              <option value="Other">Other</option>
+            </select>
           </div>
 
-          <div class="form-group">
-            <label for="equipmentName">Equipment <span style="color: var(--color-error);">*</span></label>
-            <input type="text" id="equipmentName" maxlength="50" placeholder="e.g., Aircon, Projector, Light, Chair, Outlet" required autocomplete="off">
+          <div class="form-field">
+            <label for="locationInRoom" class="form-field-label">Exact Spot in Room <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="locationInRoom" name="locationInRoom" class="form-field-input" maxlength="60" placeholder="Front wall, near the window" required autocomplete="off">
+            <span class="form-field-hint">Be specific — e.g., "Front left corner near whiteboard" or "Near entrance, 2nd row from front"</span>
           </div>
+
+          <div class="form-field">
+            <label for="description" class="form-field-label">What's Wrong? <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" class="form-field-textarea" rows="4" maxlength="500" placeholder="Projector won't turn on. Power light is off. Tried remote and wall switch." required></textarea>
+            <span class="form-field-char-count" id="descCount"><span id="desc-count">0</span>/500</span>
+          </div>
+        </section>
+
+        <!-- CONSENT -->
+        <div class="form-field consent-group">
+          <input type="checkbox" id="consentCheck" name="consent" class="form-field-checkbox-input" required>
+          <label for="consentCheck" class="form-field-checkbox-label">I confirm this information is accurate and consent to its use for verifying and processing this report.</label>
         </div>
 
-        <div class="form-group">
-          <label for="locationInRoom">Location inside the room <span style="color: var(--color-error);">*</span></label>
-          <input type="text" id="locationInRoom" maxlength="80" placeholder="e.g., Near entrance, Front right, Back wall" required autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label for="problemDescription">What's wrong? <span style="color: var(--color-error);">*</span></label>
-          <textarea id="problemDescription" rows="4" maxlength="500" placeholder="Describe the problem clearly (what happened, since when, etc.)..." required></textarea>
-        </div>
-
-        <!-- Consent Checkbox -->
-        <div class="consent-group">
-          <input type="checkbox" id="consentCheck">
-          <label for="consentCheck">I confirm this information is accurate and consent to its use for verifying and processing this report.</label>
-        </div>
-
-        <!-- Submit Button (triggers camera flow in report.js) -->
-        <button type="button" id="submitBtn" class="btn btn-primary btn-lg" disabled>Take Photo &amp; Submit</button>
+        <!-- SUBMIT BUTTON -->
+        <button type="button" id="submitBtn" class="btn btn-primary btn-lg btn-block" disabled>
+          <span class="btn-text">Take Photo &amp; Submit</span>
+          <span class="btn-loading" hidden>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
       </form>
     </div>
   </main>
 
-  <!-- CAMERA FLOW OVERLAY (wired to js/report.js) -->
-  <div id="cameraOverlay" class="camera-overlay" role="dialog" aria-modal="true" aria-labelledby="camera-title">
-    <!-- Step 1: Instruction -->
-    <div id="camStepInstruction" class="camera-step">
+  <!-- SUCCESS MODAL -->
+  <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-container">
+      <header class="modal-header">
+        <h2 id="successTitle" class="modal-title">Report Submitted!</h2>
+        <button type="button" class="modal-close" id="successCloseBtn" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1A7A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12A10 10 0 1 1 2 12C2 12 2 12 2 12"></path>
+            <path d="M22 4L12 14.01L9 11"></path>
+          </svg>
+        </div>
+        <h3>Thank you!</h3>
+        <p>Your report has been sent to the maintenance team.</p>
+        <p class="report-code" id="successCode">Report Code: <span id="reportCodeValue">—</span></p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-primary btn-block" id="successOkBtn">Go to Dashboard</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CAMERA FLOW OVERLAY -->
+  <div id="cameraOverlay" class="camera-overlay" role="dialog" aria-modal="true" aria-labelledby="camera-title" hidden>
+    <div id="camStepInstruction" class="camera-step" style="display:flex;">
       <div class="camera-step-inner">
         <h2 id="camera-title">Before you take the photo</h2>
-        <p>Please stand near the <strong>nearest exit/entrance</strong> or the <strong>whiteboard</strong> so maintenance can tell where the fault is located inside the room.</p>
-        <button type="button" id="camProceedBtn" class="btn btn-primary btn-block">Proceed</button>
-        <button type="button" id="camCancelBtn1" class="link-btn" style="color:#ffffff; margin-top: 14px;">Cancel</button>
+        <p>Please stand near the <strong>nearest exit/entrance</strong> or the <strong>whiteboard</strong> so we can tell where the fault is relative to the room.</p>
+        <button type="button" id="camProceedBtn" class="btn btn-primary">Proceed</button>
+        <button type="button" id="camCancelBtn1" class="link-btn" style="color:#fff;">Cancel</button>
       </div>
     </div>
 
-    <!-- Step 2: Reference Point Selection -->
     <div id="camStepReference" class="camera-step" style="display:none;">
       <div class="camera-step-inner">
-        <h2>Where are you standing now?</h2>
+        <h2>Where are you now?</h2>
         <p>Choose your reference point:</p>
-        <div class="camera-stand-note">Walk to that spot FIRST, then tap the button below. You'll take the photo standing right there.</div>
+        <div class="camera-stand-note">📍 Walk to that spot FIRST, then tap the button below. You'll take the photo standing right there.</div>
         <button type="button" class="btn btn-secondary cam-ref-btn" data-ref="Nearest Exit/Entrance">Nearest Exit / Entrance</button>
         <button type="button" class="btn btn-secondary cam-ref-btn" data-ref="Whiteboard">Whiteboard</button>
-        <button type="button" id="camCancelBtn2" class="link-btn" style="color:#ffffff; margin-top: 10px;">Cancel</button>
+        <button type="button" id="camCancelBtn2" class="link-btn" style="color:#fff;">Cancel</button>
       </div>
     </div>
 
-    <!-- Step 3: Live Camera -->
     <div id="camStepLive" class="camera-step" style="display:none;">
       <video id="camVideo" autoplay playsinline muted></video>
       <div class="camera-live-controls">
@@ -459,16 +420,14 @@
       </div>
     </div>
 
-    <!-- Step 4: Photo Review -->
     <div id="camStepReview" class="camera-step" style="display:none;">
-      <img id="camReviewImg" class="camera-review-img" alt="Captured fault photo">
+      <img id="camReviewImg" class="camera-review-img" alt="Captured photo">
       <div class="camera-review-controls">
         <button type="button" id="camRetakeBtn" class="btn btn-secondary">Retake</button>
         <button type="button" id="camUsePhotoBtn" class="btn btn-primary">Use Photo</button>
       </div>
     </div>
 
-    <!-- Step 5: Annotate & Submit -->
     <div id="camStepAnnotate" class="camera-step" style="display:none;">
       <p class="camera-annotate-hint">Press, drag, and release to draw up to 2 pointers marking the fault.</p>
       <div class="camera-canvas-wrap">
@@ -481,19 +440,10 @@
     </div>
   </div>
 
-  <!-- SUCCESS MODAL (wired to js/report.js) -->
-  <div id="successModal" class="um-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-    <div class="modal-content">
-      <h2 id="successTitle">Thank you!</h2>
-      <p>Your report has been sent to the campus maintenance team.</p>
-      <p id="successCode">Report Code: —</p>
-      <button type="button" class="btn btn-primary btn-block" id="successOkBtn">Go to Dashboard</button>
-    </div>
-  </div>
-
   <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20261213a"></script>
-  <script src="js/report.js?v=20261213a"></script>
+  <script src="js/main.js?v=20261213b"></script>
+  <script src="js/rooms.js?v=20261213b"></script>
+  <script src="js/report.js?v=20261213b"></script>
 </body>
 </html>
