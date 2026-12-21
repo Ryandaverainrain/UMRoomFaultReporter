@@ -2,7 +2,7 @@ name: Supabase Keep-Alive
 
 on:
   schedule:
-    - cron: "0 0 */3 * *"
+    - cron: "17 3 */2 * *"
   workflow_dispatch:
 
 jobs:
@@ -11,7 +11,14 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          curl --fail --silent --show-error \
-            "https://jxrcwlrhslvnensjuguc.supabase.co/rest/v1/app_settings?select=key&limit=1" \
+          response=$(curl -sS -w "\n%{http_code}" \
+            -X POST \
+            "https://jxrcwlrhslvnensjuguc.supabase.co/rest/v1/rpc/ping_keepalive" \
             -H "apikey: sb_publishable_VgqXILKX-W4SLAsojQWNGw_ngHksJCU" \
-            -H "Authorization: Bearer sb_publishable_VgqXILKX-W4SLAsojQWNGw_ngHksJCU"
+            -H "Content-Type: application/json" \
+            -d '{}')
+          code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+          echo "HTTP $code"
+          echo "$body"
+          test "$code" -ge 200 -a "$code" -lt 300
